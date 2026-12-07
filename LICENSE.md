@@ -21,10 +21,10 @@ Pedidos de autorização: fale com o autor.
 
 ---
 
-# 10TRANCA PROVISIONAL LICENSE (English translation — 10UnlockAll)
+# 10TRANCA PROVISIONAL LICENSE (English translation — Un10ckAll)
 
-This system, name, concept and content — including its English version **10UnlockAll** — are the exclusive property of JOÃO SILVÉRIO DE MOURA JÚNIOR. Registration with the competent authority (INPI — Brazilian National Institute of Industrial Property, for the 10TRANCA trademark and software registration) is in progress. Any copying, use, sale or reproduction without the author's authorization is prohibited and subject to the penalties of Brazilian Law 9,610/98 (Copyright) and Law 9,279/96 (Industrial Property).
+This system, name, concept and content — including its English version **Un10ckAll** — are the exclusive property of JOÃO SILVÉRIO DE MOURA JÚNIOR. Registration with the competent authority (INPI — Brazilian National Institute of Industrial Property, for the 10TRANCA trademark and software registration) is in progress. Any copying, use, sale or reproduction without the author's authorization is prohibited and subject to the penalties of Brazilian Law 9,610/98 (Copyright) and Law 9,279/96 (Industrial Property).
 
 This repository is **not open source**. The code is visible only so the website can run.
 
-© 2026 JOÃO SILVÉRIO DE MOURA JÚNIOR - 10TRANCA / 10UnlockAll. All rights reserved. Original work protected by copyright. Reproduction prohibited without authorization.
+© 2026 JOÃO SILVÉRIO DE MOURA JÚNIOR - 10TRANCA / Un10ckAll. All rights reserved. Original work protected by copyright. Reproduction prohibited without authorization.
