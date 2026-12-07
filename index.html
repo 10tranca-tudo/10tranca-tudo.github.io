@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<!--
+  10TRANCA — CRM de Destrave
+  "10 trancas do mundo que prendem as pessoas, e 1 sistema para destrancar todas."
+  Autor e criador original: JOÃO SILVÉRIO DE MOURA JÚNIOR — criado em 07/12/2026.
+
+  © 2026 JOÃO SILVÉRIO DE MOURA JÚNIOR - 10TRANCA. Todos os direitos reservados.
+  Criação original protegida por direitos autorais. Reprodução proibida sem autorização.
+
+  LICENÇA PROVISÓRIA 10TRANCA - Este sistema, nome, conceito e conteúdo são de propriedade
+  exclusiva de JOÃO SILVÉRIO DE MOURA JÚNIOR. Está em processo de oficialização junto ao órgão
+  competente (INPI - Instituto Nacional da Propriedade Industrial para a marca 10TRANCA e registro
+  de software). Qualquer cópia, uso, venda ou reprodução sem autorização do autor é proibida e
+  sujeita às penalidades da Lei 9.610/98 (Direitos Autorais) e Lei 9.279/96 (Propriedade Industrial).
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="JOÃO SILVÉRIO DE MOURA JÚNIOR">
+<meta name="copyright" content="© 2026 JOÃO SILVÉRIO DE MOURA JÚNIOR - 10TRANCA. Todos os direitos reservados.">
+<title>10TRANCA — CRM de Destrave</title>
+<style>
+:root{
+  --bg:#0d1020;--bg2:#13172b;--card:#1a1f38;--card2:#222846;--line:#2e355a;
+  --tx:#eef0fb;--tx2:#a9b0d3;--tx3:#7880a8;
+  --ouro:#f5b301;--ouro2:#ffd45c;
+  --red:#ef4444;--yel:#f59e0b;--grn:#22c55e;--blu:#60a5fa;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--ouro2)}
+button,input,select,textarea{font:inherit}
+header{position:sticky;top:0;z-index:20;background:rgba(13,16,32,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hwrap{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:22px;letter-spacing:.5px;text-decoration:none;color:var(--tx)}
+.logo b{color:var(--ouro)}
+.logo .lk{width:30px;height:30px;border-radius:8px;background:var(--ouro);color:#1a1300;display:grid;place-items:center;font-size:16px}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav a{color:var(--tx2);text-decoration:none;padding:7px 11px;border-radius:9px;font-size:14px;font-weight:600}
+nav a:hover{background:var(--card)}
+nav a.on{background:var(--card2);color:var(--ouro2)}
+main{max-width:1100px;margin:0 auto;padding:22px 16px 30px}
+footer{border-top:1px solid var(--line);background:var(--bg2);color:var(--tx3);font-size:12px;text-align:center;padding:16px}
+footer .lic{display:block;margin-top:4px;color:var(--tx3)}
+h1{font-size:30px;line-height:1.15;margin:0 0 6px}
+h2{font-size:21px;margin:26px 0 10px}
+h3{font-size:16px;margin:0 0 8px}
+.sub{color:var(--tx2);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card2);color:var(--tx);padding:9px 14px;border-radius:10px;cursor:pointer;font-weight:600;text-decoration:none}
+.btn:hover{border-color:var(--ouro)}
+.btn.pri{background:var(--ouro);color:#1a1300;border-color:var(--ouro)}
+.btn.pri:hover{background:var(--ouro2)}
+.btn.sm{padding:5px 10px;font-size:13px}
+.btn.dng{color:#fecaca;border-color:#7f1d1d}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+label{display:block;font-size:13px;font-weight:700;color:var(--tx2);margin:12px 0 5px}
+input[type=text],input[type=date],input[type=number],select,textarea{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:10px 12px}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ouro);outline-offset:0}
+.hero{text-align:center;padding:30px 10px 10px}
+.hero h1{font-size:clamp(28px,5vw,46px);font-weight:900}
+.hero h1 span{color:var(--ouro)}
+.dor{max-width:760px;margin:16px auto 0}
+.dor textarea{min-height:120px;font-size:17px;border-radius:14px;padding:14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.chip{background:var(--card);border:1px solid var(--line);color:var(--tx2);border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer}
+.chip:hover{color:var(--ouro2);border-color:var(--ouro)}
+.st{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:12px;padding:3px 10px;border-radius:999px;letter-spacing:.3px}
+.st:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.st.preso{color:var(--red);background:rgba(239,68,68,.13)}
+.st.destrave{color:var(--yel);background:rgba(245,158,11,.13)}
+.st.livre{color:var(--grn);background:rgba(34,197,94,.13)}
+.bar-l{border-left:5px solid var(--line)}
+.bar-l.preso{border-left-color:var(--red)}.bar-l.destrave{border-left-color:var(--yel)}.bar-l.livre{border-left-color:var(--grn)}
+.muted{color:var(--tx3);font-size:13px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.kpi .v{font-size:28px;font-weight:900}
+.kpi .l{color:var(--tx2);font-size:13px}
+.prazo{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:10px 0}
+.prazo i{height:14px;border-radius:4px;background:var(--card2)}
+.prazo i.u{background:var(--yel)}.prazo i.x{background:var(--red)}.prazo i.ok{background:var(--grn)}
+.tl{position:relative;margin:6px 0 0;padding-left:22px}
+.tl:before{content:"";position:absolute;left:7px;top:4px;bottom:4px;width:2px;background:var(--line)}
+.tl .ev{position:relative;padding:0 0 14px}
+.tl .ev:before{content:"";position:absolute;left:-20px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--ouro);border:2px solid var(--bg)}
+.tl .ev.fim:before{background:var(--grn)}
+.tl .ev b{display:block}
+.lei{border-left:3px solid var(--ouro);padding:4px 0 4px 12px;margin:8px 0}
+.lei b{color:var(--ouro2)}
+ol.passos{padding-left:22px;margin:6px 0}
+ol.passos li{margin:6px 0}
+.modelo{white-space:pre-wrap;background:#0b0e1c;border:1px dashed var(--ouro);border-radius:12px;padding:14px;font:14px/1.6 ui-monospace,Consolas,monospace;min-height:200px;width:100%;color:var(--tx)}
+.ph{background:rgba(245,179,1,.2);color:var(--ouro2);padding:0 3px;border-radius:4px}
+.aviso{background:rgba(96,165,250,.1);border:1px solid rgba(96,165,250,.35);color:#cfe3ff;border-radius:12px;padding:10px 14px;font-size:13px;margin:12px 0}
+.escada{display:grid;gap:8px}
+.degrau{display:flex;gap:10px;align-items:flex-start;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.degrau .n{flex:0 0 28px;height:28px;border-radius:8px;background:var(--card2);display:grid;place-items:center;font-weight:900;color:var(--ouro)}
+.degrau.agora{border-color:var(--ouro);box-shadow:0 0 0 1px var(--ouro) inset}
+.degrau.feito{opacity:.6}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:18px 0 14px}
+.tabs button{background:none;border:none;color:var(--tx2);padding:9px 12px;font-weight:700;cursor:pointer;border-bottom:2px solid transparent}
+.tabs button.on{color:var(--ouro2);border-bottom-color:var(--ouro)}
+.hbar{display:flex;align-items:center;gap:10px;margin:7px 0}
+.hbar .t{flex:0 0 42%;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbar .b{flex:1;height:12px;background:var(--bg2);border-radius:6px;overflow:hidden}
+.hbar .b i{display:block;height:100%;background:var(--ouro)}
+.hbar .n{flex:0 0 34px;text-align:right;font-weight:800;font-size:13px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal.on{display:flex}
+.modal .box{background:var(--card);border:1px solid var(--line);border-radius:16px;max-width:720px;width:100%;max-height:90vh;overflow:auto;padding:18px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--grn);color:#052e12;font-weight:800;padding:10px 16px;border-radius:10px;display:none;z-index:60}
+.match{cursor:pointer;transition:.15s}
+.match:hover{border-color:var(--ouro);transform:translateY(-1px)}
+.score{font-size:12px;color:var(--ouro2);font-weight:800}
+.licbox{background:#0b0e1c;border:2px solid var(--ouro);border-radius:14px;padding:18px;line-height:1.7}
+.prova{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;background:var(--bg2);border-radius:10px;margin:6px 0;font-size:14px}
+.ck{display:flex;gap:8px;align-items:flex-start;margin:5px 0;cursor:pointer}
+.ck input{margin-top:4px}
+.empty{text-align:center;color:var(--tx3);padding:30px}
+@media print{
+  header,nav,.noprint,.tabs,.btn{display:none!important}
+  body,html{background:#fff;color:#000}
+  .card,.degrau,.modelo,.licbox{background:#fff;color:#000;border-color:#999}
+  footer{background:#fff;color:#000}
+  .tabpane{display:block!important}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <a class="logo" href="#/"><span class="lk">🔓</span><span>10<b>TRANCA</b></span></a>
+    <nav id="nav">
+      <a href="#/" data-r="">Início</a>
+      <a href="#/trancas" data-r="trancas">Minhas Trancas</a>
+      <a href="#/banco" data-r="banco">Banco de Trancas</a>
+      <a href="#/criador" data-r="criador">Painel do Criador</a>
+      <a href="#/licenca" data-r="licenca">Licença</a>
+    </nav>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  © 2026 JOÃO SILVÉRIO DE MOURA JÚNIOR - 10TRANCA. Todos os direitos reservados. Criação original protegida por direitos autorais. Reprodução proibida sem autorização.
+  <span class="lic">Sujeito à <a href="#/licenca">Licença Provisória 10TRANCA</a>. O 10TRANCA oferece informação geral, não é promessa de resultado e não substitui advogado.</span>
+</footer>
+
+<div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* © 2026 JOÃO SILVÉRIO DE MOURA JÚNIOR - 10TRANCA. Todos os direitos reservados.
+   Criação original protegida por direitos autorais. Reprodução proibida sem autorização. */
+'use strict';
+
+/* =========================================================
+   1. CÉREBRO JURÍDICO — CATEGORIAS (base legal por área)
+   ========================================================= */
+const SAC_PASSOS = (reg) => [
+  'Ligue ou entre no chat/portal da empresa e peça um <b>número de protocolo</b>. Anote: número, data, hora e nome do atendente.',
+  'Envie a reclamação por escrito com o <b>MODELO PRONTO</b> (aba "Modelo pronto"). Mande pelo e-mail, portal ou WhatsApp oficial e guarde o print.',
+  'No painel da tranca, registre <b>"Reclamação escrita enviada"</b>. O 10TRANCA começa a contar <b>10 dias</b>.',
+  'Sem solução em 10 dias: registre no <b>consumidor.gov.br</b> ou no <b>Procon</b> da sua cidade (use o "Modelo curto Procon").',
+  reg && reg.link ? `Ainda preso? Reclame no órgão regulador: <b>${reg.nome}</b>.` : 'Não há agência reguladora específica: depois do Procon, o próximo degrau é o Juizado.',
+  'Última chave: <b>Juizado Especial Cível</b>. Em causas de até 20 salários mínimos você pode entrar sem advogado (Lei 9.099/95, art. 9º). Leve todas as provas organizadas.'
+];
+
+const CATS = {
+  educacao:{nome:'Educação',ic:'🎓',reg:{nome:'MEC (questões acadêmicas e regulatórias)',link:'https://www.gov.br/mec/pt-br'},
+    leis:[
+      ['CDC, art. 6º, III','Você tem direito a informação clara sobre tudo que é cobrado.'],
+      ['CDC, art. 39, V','A instituição não pode exigir do aluno uma vantagem exagerada.'],
+      ['CDC, art. 42, parágrafo único','Se você pagou algo indevido, pode pedir de volta em dobro, salvo engano justificável da empresa.'],
+      ['CDC, art. 43, § 2º','Antes de negativar seu nome, você precisa ser avisado por escrito.'],
+      ['Lei 9.870/99','Regula mensalidades escolares e proíbe reter documentos ou suspender provas por falta de pagamento (art. 6º).']],
+    provas:['Print ou comprovante do pedido de trancamento/cancelamento (com data)','Número de protocolo','Contrato de prestação de serviços educacionais','Boletos e cobranças recebidos depois do pedido','E-mails, mensagens e prints do portal do aluno','Comprovantes de pagamento (se pagou algo)'],
+    passos:['Entre no portal do aluno e tire print da tela que mostra a situação "trancado" ou "cancelado" e a data.'],
+    pedido:'O cancelamento imediato da cobrança de [VALOR]; a confirmação por escrito de que não existe débito em meu nome; que meu nome não seja incluído em cadastros de inadimplentes (ou seja retirado em até 5 dias úteis, se já foi); e, se eu tiver pago algum valor indevido, a devolução em dobro (CDC, art. 42, parágrafo único).'},
+  academia:{nome:'Academia',ic:'🏋️',reg:{nome:'Não há agência reguladora',link:null},
+    leis:[
+      ['CDC, art. 6º, IV','Você é protegido contra práticas e cláusulas abusivas.'],
+      ['CDC, art. 51, IV','Cláusula que coloca você em desvantagem exagerada é nula.'],
+      ['CDC, art. 42, parágrafo único','Cobrança indevida paga pode ser devolvida em dobro, salvo engano justificável.']],
+    provas:['Contrato ou termo de adesão','Print/e-mail do pedido de cancelamento','Protocolo','Faturas do cartão com as cobranças','Conversas com a recepção/WhatsApp'],
+    passos:['Faça o pedido de cancelamento por escrito (e-mail ou WhatsApp oficial) — isso fixa a data.'],
+    pedido:'O cancelamento imediato do plano a partir de [DATA]; o fim de qualquer cobrança recorrente; a revisão de multa desproporcional; e a devolução em dobro de valores cobrados após o pedido (CDC, art. 42).'},
+  telecom:{nome:'Telefonia e Internet',ic:'📱',reg:{nome:'Anatel (telefone 1331 ou site)',link:'https://www.gov.br/anatel/pt-br/consumidor'},
+    leis:[
+      ['Regulamento de Direitos do Consumidor da Anatel (RGC)','Você pode cancelar por qualquer canal, inclusive pela internet, sem precisar convencer atendente.'],
+      ['Decreto 11.034/2022 (Lei do SAC)','O SAC deve aceitar o cancelamento e fornecer número de protocolo.'],
+      ['CDC, art. 39, III','Serviço enviado ou cobrado sem você pedir é prática abusiva.'],
+      ['CDC, art. 42, parágrafo único','Valor cobrado indevidamente e pago pode voltar em dobro, salvo engano justificável.']],
+    provas:['Protocolo de cancelamento/reclamação','Faturas com a cobrança contestada','Contrato/plano contratado','Prints do app da operadora','Testes de velocidade (se for internet)'],
+    passos:['Baixe as últimas faturas no app ou site da operadora e marque a cobrança contestada.'],
+    pedido:'O cancelamento/estorno da cobrança de [VALOR]; a regularização imediata do serviço; e a devolução em dobro do que foi pago indevidamente (CDC, art. 42, parágrafo único).'},
+  aluguel:{nome:'Aluguel e Moradia',ic:'🏠',reg:{nome:'CRECI do seu estado (se houver imobiliária/corretor)',link:'https://www.cofeci.gov.br'},
+    leis:[
+      ['Lei 8.245/91 (Lei do Inquilinato), art. 4º','A multa por sair antes deve ser proporcional ao tempo que falta.'],
+      ['Lei 8.245/91, art. 22, X','Despesas extraordinárias de condomínio (obras, fundo de reserva) são do dono, não do inquilino.'],
+      ['Lei 8.245/91, art. 23, III','O inquilino devolve o imóvel como recebeu, menos o desgaste do uso normal.'],
+      ['Lei 8.245/91, art. 38','A caução é limitada e deve ser devolvida ao fim do contrato, com correção.']],
+    provas:['Contrato de locação','Laudos de vistoria de entrada e de saída (com fotos)','Comprovante da caução','Recibos de aluguel','Termo de entrega das chaves','Conversas com o dono/imobiliária'],
+    passos:['Separe a vistoria de ENTRADA e compare com a de SAÍDA: o que é desgaste normal não é seu.'],
+    pedido:'A devolução/abatimento do valor de [VALOR] cobrado indevidamente, com correção, conforme a Lei 8.245/91, no prazo de 10 dias.'},
+  saude:{nome:'Plano de Saúde',ic:'🩺',reg:{nome:'ANS (0800 701 9656 ou site)',link:'https://www.gov.br/ans/pt-br'},
+    leis:[
+      ['Lei 9.656/98','Regras dos planos de saúde: coberturas, carências e reajustes.'],
+      ['Súmula 608 do STJ','O CDC vale para planos de saúde (exceto os de autogestão).'],
+      ['Resolução Normativa ANS 412/2016','O pedido de cancelamento feito pelo titular tem efeito imediato.'],
+      ['Decreto 11.034/2022 (Lei do SAC)','O SAC deve registrar sua demanda e dar protocolo.']],
+    provas:['Carteirinha e contrato do plano','Pedido médico/laudo','Negativa por escrito (peça sempre por escrito)','Protocolos de atendimento','Boletos e comprovantes'],
+    passos:['Peça a negativa POR ESCRITO à operadora — ela é obrigada a informar o motivo.'],
+    pedido:'A autorização/regularização imediata da demanda descrita e o cancelamento de cobranças indevidas, conforme a Lei 9.656/98 e normas da ANS.'},
+  banco:{nome:'Banco e Cartão',ic:'🏦',reg:{nome:'Banco Central (Registrar reclamação)',link:'https://www.bcb.gov.br/meubc/registrar_reclamacao'},
+    leis:[
+      ['Súmula 297 do STJ','O CDC vale para bancos.'],
+      ['Súmula 479 do STJ','O banco responde por fraudes de terceiros em operações bancárias.'],
+      ['CDC, art. 39, I','Venda casada (empurrar seguro ou produto junto) é proibida.'],
+      ['CDC, art. 42, parágrafo único','Desconto indevido pago pode voltar em dobro, salvo engano justificável.']],
+    provas:['Extratos e faturas com a operação contestada','Protocolo do SAC e da Ouvidoria do banco','Boletim de ocorrência (em caso de golpe/fraude)','Prints de conversas e comprovantes','Relatório do Registrato (Banco Central)'],
+    passos:['Ligue IMEDIATAMENTE para o banco, conteste a operação e peça protocolo.','Depois do SAC, acione a OUVIDORIA do banco — é um degrau obrigatório antes do Banco Central.'],
+    pedido:'O estorno/cancelamento imediato do valor de [VALOR]; a interrupção de novos descontos; e a devolução em dobro do que foi cobrado indevidamente (CDC, art. 42, parágrafo único).'},
+  assinatura:{nome:'Assinaturas e Apps',ic:'🔁',reg:{nome:'Não há agência reguladora',link:null},
+    leis:[
+      ['CDC, art. 49','Contratou pela internet? Tem 7 dias para desistir com devolução total.'],
+      ['Decreto 7.962/2013','Loja/app online deve oferecer meio fácil de cancelar e confirmar o pedido.'],
+      ['CDC, art. 39, III e parágrafo único','Serviço enviado sem pedido equivale a amostra grátis.'],
+      ['CDC, art. 42, parágrafo único','Cobrança indevida paga pode voltar em dobro.']],
+    provas:['Print da tela de cancelamento ou e-mail de confirmação','Faturas do cartão','E-mails de cobrança/renovação','Conversas com o suporte'],
+    passos:['Tire print da tela de assinatura mostrando "cancelada" (ou do erro ao tentar cancelar).'],
+    pedido:'O cancelamento imediato da assinatura, o estorno de [VALOR] e a devolução em dobro do que foi cobrado após o cancelamento (CDC, art. 42).'},
+  aereo:{nome:'Voo e Viagem',ic:'✈️',reg:{nome:'ANAC (via consumidor.gov.br)',link:'https://www.consumidor.gov.br'},
+    leis:[
+      ['Resolução ANAC 400/2016','Atrasos e cancelamentos geram direito a informação, assistência (comunicação, alimentação, hospedagem conforme o tempo) e reacomodação ou reembolso.'],
+      ['Resolução ANAC 400/2016 — reembolso','O reembolso deve ser feito em até 7 dias da solicitação.'],
+      ['Resolução ANAC 400/2016 — 24 horas','Desistência em até 24h da compra, feita com 7 dias ou mais de antecedência do voo, sem custo.'],
+      ['Código Brasileiro de Aeronáutica, art. 251-A','Dano moral em voo precisa ser comprovado — junte provas do prejuízo.']],
+    provas:['Cartão de embarque e reserva','Prints do painel/app com atraso ou cancelamento','Comprovantes de gastos (comida, hotel, transporte)','RIB (Registro de Irregularidade de Bagagem), se for mala','Protocolos da companhia'],
+    passos:['Ainda no aeroporto: peça por escrito o motivo do atraso/cancelamento e guarde todos os recibos.'],
+    pedido:'O cumprimento da Resolução ANAC 400/2016: reembolso/indenização de [VALOR] e ressarcimento dos gastos comprovados.'},
+  compra:{nome:'Compra Online',ic:'🛒',reg:{nome:'Não há agência reguladora',link:null},
+    leis:[
+      ['CDC, art. 49','7 dias para desistir de compra feita fora da loja física, com devolução de tudo, inclusive frete.'],
+      ['CDC, art. 18','Produto com defeito: a loja tem 30 dias para consertar; se não, você escolhe troca, dinheiro de volta ou abatimento.'],
+      ['CDC, art. 35','Se a oferta não for cumprida, você pode exigir o que foi anunciado, outro equivalente ou o dinheiro de volta.'],
+      ['Decreto 7.962/2013','Regras do comércio eletrônico: informação clara e atendimento facilitado.']],
+    provas:['Comprovante do pedido e do pagamento','Print do anúncio (como era oferecido)','Rastreio da entrega','Fotos/vídeo do produto recebido','Conversas com a loja/marketplace'],
+    passos:['Tire print do anúncio AGORA (antes que mudem) e fotos/vídeo do produto recebido.'],
+    pedido:'A solução imediata conforme o CDC: entrega/troca do produto ou devolução integral de [VALOR], inclusive frete.'},
+  mei:{nome:'MEI e CNPJ',ic:'🧾',reg:{nome:'Receita Federal / Portal do Empreendedor',link:'https://www.gov.br/empresas-e-negocios/pt-br/empreendedor'},
+    leis:[
+      ['Lei Complementar 123/2006','Regras do Simples Nacional e do MEI.'],
+      ['Declaração anual (DASN-SIMEI)','Todo MEI deve entregar a declaração anual, mesmo sem faturamento.'],
+      ['Baixa do MEI','Dá para encerrar o MEI com dívidas; elas continuam existindo e passam a ser cobradas no CPF.']],
+    provas:['Número do CNPJ','Extrato de débitos do PGMEI','Recibos das declarações anuais','Notas e controle de faturamento'],
+    passos:['Entre no Portal do Simples Nacional → PGMEI e consulte seus débitos (precisa da conta gov.br).','Se houver dívida, simule o parcelamento no próprio portal.','Dúvida? Sebrae atende de graça: 0800 570 0800.'],
+    escada:[['Portal do Empreendedor / Simples Nacional','Resolver você mesmo, online','https://www.gov.br/empresas-e-negocios/pt-br/empreendedor'],['Sebrae (gratuito)','Orientação passo a passo','https://sebrae.com.br'],['Receita Federal','Atendimento online / agendamento','https://www.gov.br/receitafederal/pt-br'],['Contador','Para casos complexos (desenquadramento, parcelamentos)',null]],
+    pedido:'A regularização da situação do CNPJ, com emissão das guias corretas e parcelamento dos débitos quando cabível.'},
+  nome:{nome:'Nome Sujo',ic:'🚫',reg:{nome:'Banco Central — Registrato (ver suas dívidas em bancos)',link:'https://www.bcb.gov.br/cidadaniafinanceira/registrato'},
+    leis:[
+      ['CDC, art. 43, § 2º','Você deve ser avisado por escrito antes da negativação.'],
+      ['CDC, art. 43, § 1º e Súmula 323 do STJ','O registro negativo não pode passar de 5 anos.'],
+      ['Súmula 548 do STJ','Depois de pagar, o credor tem 5 dias úteis para tirar seu nome do cadastro.'],
+      ['Súmula 385 do STJ','Quem já tinha outra negativação legítima, em regra, não recebe dano moral pela nova — mas ainda pode exigir a retirada.'],
+      ['Lei 14.181/2021 (superendividamento)','Quem não consegue pagar as contas básicas pode pedir repactuação das dívidas.']],
+    provas:['Consulta do CPF no Serasa/SPC/Boa Vista (print com data)','Comprovante de pagamento ou acordo','Relatório do Registrato','Boletim de ocorrência (se for fraude)','Carta de aviso (ou prova de que não recebeu)'],
+    passos:['Consulte seu CPF de graça no Serasa, SPC e Boa Vista e tire print com a data.'],
+    pedido:'A exclusão imediata do meu nome dos cadastros de inadimplentes referente ao valor de [VALOR] e a confirmação por escrito.'},
+  energia:{nome:'Energia e Água',ic:'💡',reg:{nome:'ANEEL (telefone 167) ou agência estadual (água)',link:'https://www.gov.br/aneel/pt-br'},
+    leis:[
+      ['Resolução ANEEL 1.000/2021','Regras de faturamento, leitura, corte e religação de energia.'],
+      ['CDC, art. 22','Serviços essenciais devem ser adequados, eficientes, seguros e contínuos.'],
+      ['Corte de energia','Exige aviso prévio e segue regras de dias e horários definidas pela ANEEL.']],
+    provas:['Contas dos últimos 12 meses','Foto do medidor com data','Protocolos da distribuidora','Aviso de corte (se houver)'],
+    passos:['Fotografe o medidor hoje e compare com a leitura da conta.'],
+    pedido:'A revisão da fatura de [VALOR], com nova leitura do medidor, e a suspensão de qualquer corte enquanto a contestação é analisada.'},
+  outros:{nome:'Outras trancas',ic:'🔐',reg:{nome:'Depende do setor (consulte o Procon)',link:null},
+    leis:[
+      ['CDC, art. 6º','Direitos básicos: informação, proteção contra abusos, facilitação da defesa.'],
+      ['CDC, art. 6º, VIII','O juiz pode inverter o ônus da prova a seu favor.'],
+      ['CDC, art. 42, parágrafo único','Cobrança indevida paga pode voltar em dobro.']],
+    provas:['Contrato ou comprovante da contratação','Protocolos','Prints e e-mails','Comprovantes de pagamento'],
+    passos:[],
+    pedido:'A solução imediata do problema descrito e a devolução de valores cobrados indevidamente.'}
+};
+
+/* =========================================================
+   2. BANCO DE TRANCAS — 50 trancas reais mapeadas
+   id, n=nome, c=categoria, k=palavras-chave, d=dica legal,
+   f=fato do modelo, p=pedido (opcional), g=gancho de vídeo
+   ========================================================= */
+const TRANCAS = [
+ {id:'edu-trancamento',n:'Faculdade cobra depois do trancamento',c:'educacao',k:'faculdade,trancamento,tranquei,trancar,trancou,matricula,mensalidade,universidade,portal do aluno,semestre,boleto faculdade,voltou cobranca',d:'Se o trancamento foi feito pelo canal oficial (portal ou secretaria), não houve aula nem serviço no período. Cobrar mensalidade desse período tende a ser indevido, a não ser que o contrato preveja de forma clara uma taxa de trancamento.',f:'Solicitei o trancamento da minha matrícula em [DATA], pelo canal oficial da instituição (protocolo [PROTOCOLO]). Meses depois, recebi uma cobrança de [VALOR] referente a período em que não houve prestação de serviço.',g:'Trancou a faculdade e a cobrança voltou?'},
+ {id:'edu-cancelamento',n:'Faculdade cobra depois do cancelamento ou desistência',c:'educacao',k:'cancelei o curso,desisti,desistencia,cancelamento de matricula,sai da faculdade,abandonei',d:'O pedido formal de cancelamento encerra o contrato dali em diante. Cobranças de meses depois do pedido tendem a ser indevidas; o que foi usado antes pode ser cobrado.',f:'Pedi o cancelamento da minha matrícula em [DATA] (protocolo [PROTOCOLO]) e continuo recebendo cobranças, a mais recente no valor de [VALOR].',g:'Cancelou a faculdade e ela continua cobrando?'},
+ {id:'edu-documentos',n:'Escola ou faculdade retém diploma/documentos por dívida',c:'educacao',k:'diploma,historico,documentos escolares,transferencia,declaracao,nao entrega diploma,certificado',d:'A Lei 9.870/99, art. 6º, proíbe reter documentos escolares por falta de pagamento. A dívida pode ser cobrada pelos meios normais, mas o diploma não pode virar refém.',f:'Solicitei em [DATA] a emissão do meu [DOCUMENTO] (protocolo [PROTOCOLO]) e a instituição se recusa a entregar, alegando débito de [VALOR].',p:'A entrega imediata do documento solicitado, nos termos do art. 6º da Lei 9.870/99, independentemente de qualquer discussão sobre valores.',g:'Faculdade prendeu seu diploma por dívida?'},
+ {id:'edu-online',n:'Curso online não cancela ou não devolve',c:'educacao',k:'curso online,ead,plataforma de curso,mentoria,curso digital,infoproduto,area de membros',d:'Comprou pela internet? Você tem 7 dias para desistir e receber tudo de volta (CDC, art. 49). Depois disso, multa exagerada de cancelamento pode ser questionada (CDC, art. 51, IV).',f:'Contratei o curso em [DATA] e pedi o cancelamento (protocolo [PROTOCOLO]), mas a empresa não cancela e/ou não devolve o valor de [VALOR].',g:'Curso online que não deixa você sair?'},
+ {id:'edu-reajuste',n:'Mensalidade escolar com reajuste abusivo',c:'educacao',k:'reajuste mensalidade,aumento escola,aumento faculdade,mensalidade subiu',d:'Pela Lei 9.870/99, o valor anual deve ser divulgado antes do período de matrícula e não pode ser reajustado no meio do ano sem base no contrato.',f:'A mensalidade foi reajustada para [VALOR] a partir de [DATA], sem a divulgação prévia e sem a justificativa exigidas.',p:'A manutenção do valor anterior, a apresentação da justificativa do reajuste e a devolução das diferenças eventualmente pagas.',g:'A escola subiu a mensalidade do nada?'},
+ {id:'edu-multa',n:'Curso livre (idiomas, cursinho) com multa abusiva',c:'educacao',k:'curso de ingles,idiomas,curso livre,cursinho,multa curso,profissionalizante,autoescola',d:'Multa de cancelamento pode existir, mas tem que ser proporcional. Multa que equivale a quase todo o restante do contrato pode ser considerada abusiva (CDC, art. 51, IV).',f:'Pedi o cancelamento do curso em [DATA] (protocolo [PROTOCOLO]) e a empresa exige multa de [VALOR], desproporcional ao serviço que não será prestado.',g:'Multa absurda pra sair do curso?'},
+
+ {id:'aca-nao-cancela',n:'Academia não deixa cancelar',c:'academia',k:'academia,ginastica,musculacao,crossfit,pilates,cancelar academia,so cancela presencial',d:'Criar obstáculos para o cancelamento (como exigir ir pessoalmente) é prática abusiva. O pedido por escrito fixa a data e serve de prova.',f:'Pedi o cancelamento do meu plano em [DATA] (protocolo [PROTOCOLO]) e a academia se recusa a concluir o cancelamento.',g:'A academia não deixa você cancelar?'},
+ {id:'aca-multa',n:'Academia cobra multa de fidelidade abusiva',c:'academia',k:'fidelidade academia,plano anual academia,multa academia,plano recorrente',d:'A multa por sair antes precisa estar clara no contrato e ser proporcional ao tempo que falta. Cobrar o plano inteiro tende a ser abusivo.',f:'Pedi o cancelamento em [DATA] e a academia exige multa de [VALOR], equivalente a praticamente todo o restante do plano.',g:'Multa da academia maior que o plano?'},
+ {id:'aca-cobra-depois',n:'Academia cobra no cartão depois de cancelar',c:'academia',k:'academia cobrando,debito recorrente academia,cartao academia,continua cobrando academia',d:'Depois do cancelamento, toda cobrança é indevida. Se já foi paga, cabe pedido de devolução em dobro (CDC, art. 42).',f:'Cancelei o plano em [DATA] (protocolo [PROTOCOLO]) e continuo recebendo cobranças no cartão, no total de [VALOR].',g:'Cancelou a academia e o cartão continua sendo cobrado?'},
+
+ {id:'tel-cobra-cancelado',n:'Operadora cobra depois do cancelamento',c:'telecom',k:'operadora,celular,telefone,chip,internet,tv a cabo,linha,plano celular,cancelei operadora',d:'Pelas regras da Anatel, o cancelamento vale por qualquer canal. Faturas emitidas depois do pedido são indevidas.',f:'Cancelei o serviço em [DATA] (protocolo [PROTOCOLO]) e continuo recebendo faturas, a mais recente de [VALOR].',g:'Cancelou a operadora e a fatura continua chegando?'},
+ {id:'tel-nao-contratado',n:'Serviço não contratado na fatura',c:'telecom',k:'servico nao contratado,sva,conteudo,valor estranho na fatura,joguinho,servico adicional',d:'Serviço que você não pediu equivale a amostra grátis (CDC, art. 39, parágrafo único). O que foi pago pode voltar em dobro.',f:'Identifiquei na fatura de [DATA] a cobrança de [VALOR] por serviço que nunca contratei.',g:'Tem serviço fantasma na sua fatura?'},
+ {id:'tel-internet-lenta',n:'Internet abaixo da velocidade contratada',c:'telecom',k:'internet lenta,velocidade,wi-fi,wifi,fibra,banda larga,mega,internet cai',d:'A Anatel exige que a operadora entregue, na média do mês, uma parte mínima da velocidade contratada. Guarde testes de velocidade com data.',f:'Desde [DATA], a internet entrega velocidade muito abaixo da contratada, conforme testes anexos, apesar de eu pagar [VALOR] por mês.',p:'A regularização da velocidade contratada e o abatimento proporcional das mensalidades pagas pelo serviço deficiente.',g:'Paga 500 mega e recebe 50?'},
+ {id:'tel-fidelidade',n:'Multa de fidelidade ou portabilidade',c:'telecom',k:'fidelidade,portabilidade,multa operadora,trocar operadora,multa rescisoria operadora',d:'A fidelidade tem limite de 12 meses e a multa deve ser proporcional ao tempo restante. Se a operadora descumpriu o serviço, a multa tende a não ser devida.',f:'Ao pedir o cancelamento/portabilidade em [DATA], fui cobrado(a) em multa de [VALOR].',g:'Multa pra trocar de operadora?'},
+ {id:'tel-bloqueio',n:'Linha bloqueada ou suspensa indevidamente',c:'telecom',k:'linha bloqueada,suspensa,cortaram,sem sinal,numero bloqueado',d:'Suspensão sem aviso ou com contas em dia é falha na prestação do serviço.',f:'Minha linha foi suspensa em [DATA] sem aviso, apesar de as faturas estarem pagas.',p:'O restabelecimento imediato da linha e o abatimento dos dias sem serviço.',g:'Bloquearam seu número sem motivo?'},
+
+ {id:'alu-caucao',n:'Dono ou imobiliária não devolve a caução',c:'aluguel',k:'caucao,deposito aluguel,devolver caucao,entrega das chaves,imobiliaria,dono do imovel',d:'A caução deve ser devolvida ao fim do contrato, corrigida, descontando só débitos comprovados (Lei 8.245/91, art. 38).',f:'Entreguei as chaves em [DATA] e, até hoje, a caução de [VALOR] não foi devolvida.',p:'A devolução da caução de [VALOR], com correção, em até 10 dias.',g:'Saiu do aluguel e a caução sumiu?'},
+ {id:'alu-multa',n:'Multa rescisória abusiva no aluguel',c:'aluguel',k:'multa aluguel,sair antes,rescisao contrato aluguel,quebra de contrato aluguel',d:'A multa por sair antes deve ser proporcional ao tempo que falta (Lei 8.245/91, art. 4º). Se você foi transferido pelo emprego e avisou com 30 dias, pode ficar isento.',f:'Ao devolver o imóvel em [DATA], fui cobrado(a) em multa de [VALOR], sem o cálculo proporcional exigido por lei.',g:'Multa cheia pra sair do aluguel?'},
+ {id:'alu-vistoria',n:'Cobrança de reparos indevidos na saída',c:'aluguel',k:'vistoria,pintura,reparo,desgaste,cobranca saida imovel,laudo de saida',d:'Desgaste do uso normal não é dano. Compare vistoria de entrada e saída: só pode ser cobrado o que piorou além do uso normal (Lei 8.245/91, art. 23, III).',f:'Na vistoria de saída em [DATA], foram cobrados [VALOR] em reparos que correspondem a desgaste natural ou que já existiam na entrada.',g:'Querem que você pague pintura do imóvel?'},
+ {id:'alu-extra',n:'Inquilino cobrado por despesa extra de condomínio',c:'aluguel',k:'condominio,taxa extra,obra condominio,fundo de reserva,rateio,chamada de capital',d:'Despesas extraordinárias (obras, fundo de reserva) são do proprietário, não do inquilino (Lei 8.245/91, art. 22, X).',f:'Foram repassados a mim [VALOR] referentes a despesas extraordinárias de condomínio, a partir de [DATA].',g:'Inquilino pagando obra do prédio?'},
+
+ {id:'sau-negativa',n:'Plano nega exame, cirurgia ou tratamento',c:'saude',k:'plano de saude,negou,exame,cirurgia,tratamento,autorizacao,convenio,nao autorizou',d:'A negativa precisa ser fundamentada e por escrito. A cobertura segue a lei e o rol da ANS; com pedido médico, a recusa pode ser contestada.',f:'Em [DATA], o plano negou a autorização para [PROCEDIMENTO], prescrito pelo meu médico (protocolo [PROTOCOLO]).',g:'O plano negou seu exame?'},
+ {id:'sau-cancelamento',n:'Plano não cancela ou cobra depois de cancelar',c:'saude',k:'cancelar plano de saude,convenio cobrando,nao cancela plano',d:'O pedido de cancelamento do titular tem efeito imediato (RN ANS 412/2016). Boletos depois disso são indevidos.',f:'Solicitei o cancelamento do plano em [DATA] (protocolo [PROTOCOLO]) e continuo recebendo cobranças de [VALOR].',g:'Cancelou o convênio e ele continua cobrando?'},
+ {id:'sau-reajuste',n:'Reajuste abusivo do plano de saúde',c:'saude',k:'reajuste plano,aumento convenio,faixa etaria,plano aumentou',d:'Planos individuais seguem o teto anual da ANS. Coletivos precisam de justificativa e transparência; aumentos fora disso podem ser questionados.',f:'O plano foi reajustado para [VALOR] a partir de [DATA], sem justificativa clara.',p:'A apresentação da memória de cálculo do reajuste, a aplicação do índice correto e a devolução das diferenças.',g:'O plano de saúde subiu absurdo?'},
+ {id:'sau-urgencia',n:'Plano nega urgência alegando carência',c:'saude',k:'carencia,urgencia,emergencia,pronto socorro,negou atendimento',d:'Para urgência e emergência, a carência máxima é de 24 horas (Lei 9.656/98, art. 12, V, "c").',f:'Em [DATA], em situação de urgência/emergência, o atendimento foi negado sob alegação de carência.',p:'A cobertura imediata do atendimento de urgência/emergência e o reembolso de [VALOR] gastos por conta da negativa.',g:'Negaram emergência por carência?'},
+
+ {id:'ban-tarifa',n:'Tarifa ou pacote cobrado sem autorização',c:'banco',k:'tarifa,pacote de servicos,cesta,banco cobrando,conta corrente,manutencao de conta',d:'Existem serviços essenciais que o banco deve oferecer de graça. Pacote só pode ser cobrado se você contratou.',f:'Desde [DATA], o banco cobra [VALOR] de tarifa/pacote que nunca contratei.',g:'O banco cobra tarifa que você nunca pediu?'},
+ {id:'ban-cartao',n:'Compra não reconhecida no cartão',c:'banco',k:'cartao,compra nao reconhecida,clonado,fatura cartao,chargeback,compra que nao fiz',d:'Conteste imediatamente. O banco responde por fraudes em operações bancárias (Súmula 479 do STJ).',f:'Na fatura de [DATA] constam compras que não reconheço, no total de [VALOR].',g:'Compra que você não fez no cartão?'},
+ {id:'ban-pix',n:'Pix de golpe ou transferência por fraude',c:'banco',k:'pix,golpe,fraude,transferi,estelionato,golpe do pix,whatsapp falso',d:'Avise o banco na hora e peça o MED (Mecanismo Especial de Devolução do Pix). Faça boletim de ocorrência. Quanto mais rápido, maior a chance de recuperar.',f:'Em [DATA], fui vítima de fraude e transferi [VALOR] via Pix. Comuniquei o banco (protocolo [PROTOCOLO]) e solicitei o MED.',p:'A abertura e o andamento do MED, o bloqueio dos valores na conta de destino e a devolução de [VALOR].',g:'Caiu no golpe do Pix? Corre!'},
+ {id:'ban-consignado',n:'Empréstimo ou consignado que você não fez',c:'banco',k:'consignado,emprestimo,inss,desconto no beneficio,aposentadoria,emprestimo que nao fiz',d:'Contrato sem sua autorização é inválido. Os descontos podem voltar em dobro (CDC, art. 42).',f:'Desde [DATA], estão sendo descontados [VALOR] referentes a empréstimo que nunca contratei.',p:'O cancelamento do contrato, a suspensão imediata dos descontos e a devolução em dobro do que foi descontado.',g:'Empréstimo que você não pediu descontando todo mês?'},
+ {id:'ban-venda-casada',n:'Seguro ou produto embutido sem pedir',c:'banco',k:'seguro embutido,venda casada,titulo de capitalizacao,seguro prestamista,produto embutido',d:'Condicionar um produto a outro é venda casada, proibida pelo CDC (art. 39, I).',f:'Ao contratar em [DATA], foi incluído sem minha solicitação um produto adicional de [VALOR].',g:'Te empurraram seguro junto com o empréstimo?'},
+ {id:'ban-encerrar',n:'Banco não encerra a conta',c:'banco',k:'encerrar conta,fechar conta,conta nao fecha,cancelar conta banco',d:'O cliente pode pedir o encerramento da conta; o banco deve seguir as regras do Banco Central e parar de cobrar tarifas.',f:'Solicitei o encerramento da conta em [DATA] (protocolo [PROTOCOLO]) e o banco segue cobrando tarifas de [VALOR].',g:'O banco não deixa você fechar a conta?'},
+
+ {id:'ass-cobra-cancelado',n:'Streaming ou app cobra depois de cancelar',c:'assinatura',k:'streaming,aplicativo,app,assinatura,cancelei assinatura,filmes,musica,continua cobrando',d:'Depois de cancelada, toda cobrança é indevida. Guarde o e-mail ou print de confirmação.',f:'Cancelei a assinatura em [DATA] e continuo sendo cobrado(a), no total de [VALOR].',g:'Cancelou o app e ele continua cobrando?'},
+ {id:'ass-renovacao',n:'Renovação automática sem aviso',c:'assinatura',k:'renovou sozinho,renovacao automatica,plano anual renovado,sem aviso',d:'A renovação precisa estar clara na contratação. Se foi pela internet, há direito de arrependimento (CDC, art. 49).',f:'Em [DATA], minha assinatura foi renovada automaticamente sem aviso, com cobrança de [VALOR].',g:'Renovaram sua assinatura anual sem avisar?'},
+ {id:'ass-teste',n:'Teste grátis que virou cobrança',c:'assinatura',k:'teste gratis,trial,periodo gratuito,gratis virou pago',d:'Se a conversão em pago não foi informada de forma clara, a cobrança pode ser contestada (CDC, art. 6º, III).',f:'Ativei um período de teste e, em [DATA], fui cobrado(a) em [VALOR] sem aviso claro.',g:'O "grátis" saiu caro?'},
+ {id:'ass-clube',n:'Clube ou revista que não deixa cancelar',c:'assinatura',k:'clube de assinatura,revista,jornal,clube de vinhos,box mensal',d:'Dificultar o cancelamento é prática abusiva; contratos online devem ter meio fácil de cancelar (Decreto 7.962/2013).',f:'Tento cancelar desde [DATA] (protocolo [PROTOCOLO]) e a empresa não conclui, seguindo com cobranças de [VALOR].',g:'Clube de assinatura que não te solta?'},
+
+ {id:'voo-atraso',n:'Voo atrasado ou cancelado',c:'aereo',k:'voo,atrasado,cancelado,companhia aerea,aeroporto,aviao,voo atrasou',d:'Pela Resolução ANAC 400/2016, conforme o tempo de atraso, você tem direito a comunicação, alimentação e hospedagem, além de reacomodação ou reembolso.',f:'Meu voo de [DATA] foi atrasado/cancelado, causando gastos e prejuízos de [VALOR].',g:'Seu voo atrasou? Você tem direitos.'},
+ {id:'voo-bagagem',n:'Bagagem extraviada ou danificada',c:'aereo',k:'mala,bagagem,extraviada,danificada,mala sumiu',d:'Registre o RIB ainda no aeroporto. A companhia tem prazo para localizar a mala; depois disso, deve indenizar.',f:'No voo de [DATA], minha bagagem foi extraviada/danificada (RIB [PROTOCOLO]), com prejuízo estimado de [VALOR].',g:'Sua mala sumiu no voo?'},
+ {id:'voo-overbooking',n:'Embarque negado por overbooking',c:'aereo',k:'overbooking,preterição,nao embarquei,embarque negado,voo lotado',d:'Embarque negado por overbooking garante compensação financeira imediata, além de reacomodação ou reembolso (Resolução ANAC 400/2016).',f:'Em [DATA], tive o embarque negado por excesso de passageiros, mesmo com check-in feito.',g:'Te barraram no embarque por voo lotado?'},
+ {id:'voo-reembolso',n:'Reembolso de passagem não pago',c:'aereo',k:'reembolso passagem,estorno passagem,dinheiro da passagem',d:'O reembolso deve ser feito em até 7 dias da solicitação (Resolução ANAC 400/2016).',f:'Solicitei o reembolso em [DATA] (protocolo [PROTOCOLO]) e não recebi os [VALOR].',g:'A companhia não devolve seu dinheiro?'},
+ {id:'voo-24h',n:'Desistência em 24h cobrada',c:'aereo',k:'desisti da passagem,24 horas,cancelar passagem,comprei errado passagem',d:'Desistiu em até 24h da compra, feita com 7 dias ou mais de antecedência do voo? Não pode haver custo.',f:'Comprei a passagem em [DATA] e desisti dentro de 24 horas, mas fui cobrado(a) em [VALOR].',g:'Comprou passagem errada? Tem 24h.'},
+
+ {id:'com-nao-entregue',n:'Produto não entregue',c:'compra',k:'nao chegou,entrega,pedido,loja online,rastreio,compra internet,encomenda',d:'Prazo descumprido permite exigir a entrega, outro produto ou o dinheiro de volta (CDC, art. 35).',f:'Comprei em [DATA] (pedido [PROTOCOLO]), paguei [VALOR] e o produto não foi entregue no prazo.',g:'Sua compra nunca chegou?'},
+ {id:'com-arrependimento',n:'Loja nega devolução em 7 dias',c:'compra',k:'arrependimento,devolver,7 dias,troca,desistir compra',d:'Compra fora da loja física: 7 dias para desistir, sem justificativa, com devolução de tudo, inclusive frete (CDC, art. 49).',f:'Recebi o produto em [DATA] e pedi a devolução dentro de 7 dias, mas a loja recusou o reembolso de [VALOR].',g:'Loja não aceita devolução em 7 dias?'},
+ {id:'com-defeito',n:'Produto com defeito',c:'compra',k:'defeito,quebrou,estragou,garantia,assistencia tecnica,nao funciona',d:'A loja e o fabricante têm 30 dias para consertar. Se não resolverem, você escolhe troca, dinheiro de volta ou abatimento (CDC, art. 18).',f:'O produto comprado em [DATA] por [VALOR] apresentou defeito e não foi consertado no prazo legal (protocolo [PROTOCOLO]).',g:'Produto quebrou e ninguém resolve?'},
+ {id:'com-estorno',n:'Estorno não feito',c:'compra',k:'estorno,dinheiro de volta,reembolso,devolucao nao paga,cancelei compra',d:'Cancelada a compra, o estorno deve ser feito de imediato (CDC, art. 49, parágrafo único).',f:'A compra foi cancelada em [DATA] e o estorno de [VALOR] não foi feito até hoje.',g:'Cancelou e o estorno não veio?'},
+ {id:'com-diferente',n:'Produto diferente do anunciado',c:'compra',k:'diferente do anuncio,propaganda enganosa,falso,replica,nao era o que comprei',d:'O anúncio obriga a loja (CDC, art. 30). Produto diferente permite exigir o anunciado ou o dinheiro de volta.',f:'Recebi em [DATA] um produto diferente do anunciado, pelo qual paguei [VALOR].',g:'Chegou diferente do anúncio?'},
+
+ {id:'mei-das',n:'MEI com DAS atrasado ou dívida',c:'mei',k:'mei,das,das atrasado,divida mei,simples nacional,cnpj,boleto mei',d:'DAS atrasado gera multa e juros e pode virar dívida ativa. O parcelamento pode ser feito online.',f:'Meu MEI tem guias DAS em atraso desde [DATA], somando cerca de [VALOR].',p:'A emissão das guias atualizadas e o parcelamento dos débitos.',g:'MEI atrasado? Dá para sair dessa.'},
+ {id:'mei-desenquadrado',n:'MEI desenquadrado ou acima do limite',c:'mei',k:'desenquadrado,limite mei,faturamento mei,passou do limite,virou microempresa',d:'Quem passa do limite de faturamento do MEI deve migrar de regime. Procure contador ou Sebrae para fazer a transição certa.',f:'Meu MEI foi desenquadrado em [DATA] por faturamento acima do limite.',p:'Orientação para a migração correta e a regularização dos tributos.',g:'Faturou demais e perdeu o MEI?'},
+ {id:'mei-baixa',n:'Não consegue dar baixa no MEI',c:'mei',k:'baixa mei,fechar mei,encerrar cnpj,dasn,cancelar mei',d:'Dá para dar baixa mesmo com dívidas; elas passam para o seu CPF. Entregue a declaração de extinção.',f:'Tento encerrar meu MEI desde [DATA] e não consigo concluir a baixa.',p:'A conclusão da baixa do CNPJ e a orientação sobre débitos remanescentes.',g:'Quer fechar o MEI e não consegue?'},
+
+ {id:'nom-sem-aviso',n:'Negativado sem aviso prévio',c:'nome',k:'nome sujo,negativado,serasa,spc,boa vista,sem aviso,nao fui avisado',d:'O aviso por escrito antes da negativação é obrigatório (CDC, art. 43, § 2º; Súmula 359 do STJ: cabe ao cadastro enviar).',f:'Descobri em [DATA] que meu nome foi negativado por [VALOR], sem ter recebido qualquer comunicação prévia.',g:'Seu nome ficou sujo sem aviso?'},
+ {id:'nom-paga',n:'Nome sujo por dívida já paga',c:'nome',k:'ja paguei,quitei,nome continua sujo,acordo pago,paguei e continua',d:'Depois do pagamento, o credor tem 5 dias úteis para tirar seu nome (Súmula 548 do STJ).',f:'Quitei a dívida de [VALOR] em [DATA], mas meu nome continua negativado.',g:'Pagou e o nome continua sujo?'},
+ {id:'nom-antiga',n:'Dívida com mais de 5 anos no cadastro',c:'nome',k:'divida antiga,5 anos,prescrita,divida velha,mais de cinco anos',d:'O registro negativo não pode passar de 5 anos (CDC, art. 43, § 1º; Súmula 323 do STJ).',f:'Consta negativação de [VALOR] com vencimento original em [DATA], há mais de 5 anos.',g:'Dívida de mais de 5 anos ainda suja seu nome?'},
+ {id:'nom-fraude',n:'Negativado por dívida que não é sua',c:'nome',k:'nao reconheco divida,nao e minha,fraude cpf,usaram meu documento,golpe cpf',d:'Dívida aberta por fraude não é sua. Faça boletim de ocorrência e exija a exclusão; a empresa responde pela falha de segurança.',f:'Fui negativado(a) em [DATA] por dívida de [VALOR] que não contratei, aberta de forma fraudulenta.',p:'A exclusão imediata da negativação, o cancelamento do contrato fraudulento e a confirmação por escrito.',g:'Sujaram seu nome com dívida que não é sua?'},
+
+ {id:'ene-conta',n:'Conta de luz abusiva ou corte indevido',c:'energia',k:'luz,energia,conta alta,conta de luz,corte,religacao,medidor,agua',d:'Conta muito acima da média pode ter erro de leitura. Peça revisão e nova leitura; o corte exige aviso prévio.',f:'A conta de [DATA] veio no valor de [VALOR], muito acima da minha média de consumo.',g:'Conta de luz veio absurda?'}
+];
+
+/* =========================================================
+   3. ARMAZENAMENTO LOCAL (dados ficam só no aparelho)
+   ========================================================= */
+const KEY = '10tranca_v1';
+let MEM = null;
+function load(){
+  if (MEM) return MEM;
+  let d = null;
+  try { d = JSON.parse(localStorage.getItem(KEY)); } catch(e) {}
+  MEM = Object.assign({casos:[], custom:[], identificacoes:{}, buscas:0, checks:{}}, d || {});
+  return MEM;
+}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(MEM)); } catch(e) { toast('Não foi possível salvar neste navegador'); } }
+
+const IDB = {
+  db:null,
+  open(){ return new Promise((res,rej)=>{
+    if (this.db) return res(this.db);
+    try {
+      const r = indexedDB.open('10tranca_provas',1);
+      r.onupgradeneeded = () => r.result.createObjectStore('provas',{keyPath:'id'});
+      r.onsuccess = () => { this.db = r.result; res(this.db); };
+      r.onerror = () => rej(r.error);
+    } catch(e){ rej(e); }
+  });},
+  async put(o){ const db = await this.open(); return new Promise((res,rej)=>{ const t=db.transaction('provas','readwrite'); t.objectStore('provas').put(o); t.oncomplete=res; t.onerror=()=>rej(t.error); }); },
+  async all(){ const db = await this.open(); return new Promise((res,rej)=>{ const r=db.transaction('provas').objectStore('provas').getAll(); r.onsuccess=()=>res(r.result||[]); r.onerror=()=>rej(r.error); }); },
+  async byCaso(id){ return (await this.all()).filter(p=>p.casoId===id); },
+  async get(id){ const db = await this.open(); return new Promise((res,rej)=>{ const r=db.transaction('provas').objectStore('provas').get(id); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); },
+  async del(id){ const db = await this.open(); return new Promise((res,rej)=>{ const t=db.transaction('provas','readwrite'); t.objectStore('provas').delete(id); t.oncomplete=res; t.onerror=()=>rej(t.error); }); }
+};
+
+/* =========================================================
+   4. UTILITÁRIOS
+   ========================================================= */
+const $ = (s,el=document) => el.querySelector(s);
+const h = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const norm = s => String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const hoje = () => new Date().toISOString().slice(0,10);
+const fmtD = d => d ? d.split('-').reverse().join('/') : '';
+const money = v => (v || v === 0) && v !== '' ? Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}) : '';
+const diasEntre = (a,b) => Math.floor((new Date(b+'T12:00') - new Date(a+'T12:00')) / 864e5);
+const addDias = (d,n) => { const x = new Date(d+'T12:00'); x.setDate(x.getDate()+n); return x.toISOString().slice(0,10); };
+function toast(m){ const t=$('#toast'); t.textContent=m; t.style.display='block'; clearTimeout(t._t); t._t=setTimeout(()=>t.style.display='none',2200); }
+async function copiar(txt){ try { await navigator.clipboard.writeText(txt); toast('Copiado ✓'); } catch(e) { const a=document.createElement('textarea'); a.value=txt; document.body.appendChild(a); a.select(); try{document.execCommand('copy'); toast('Copiado ✓');}catch(_){toast('Selecione e copie manualmente');} a.remove(); } }
+function modal(html){ $('#modalBox').innerHTML = html + '<div class="row" style="margin-top:14px"><button class="btn" onclick="fecharModal()">Fechar</button></div>'; $('#modal').classList.add('on'); }
+function confirmar(msg){ return new Promise(res=>{ $('#modalBox').innerHTML = `<h3 style="margin-top:0">Confirme</h3><p>${h(msg)}</p><div class="row" style="margin-top:14px"><button class="btn dng" id="cfSim">Sim, confirmar</button><button class="btn" id="cfNao">Cancelar</button></div>`; $('#modal').classList.add('on'); $('#cfSim').onclick=()=>{fecharModal();res(true)}; $('#cfNao').onclick=()=>{fecharModal();res(false)}; }); }
+function fecharModal(){ $('#modal').classList.remove('on'); }
+$('#modal').addEventListener('click', e => { if (e.target.id==='modal') fecharModal(); });
+
+function todasTrancas(){ return TRANCAS.concat(load().custom); }
+function tranca(id){ return todasTrancas().find(t=>t.id===id) || {id, n:'Tranca personalizada', c:'outros', k:'', d:'', f:''}; }
+const STATUS = {preso:'PRESO', destrave:'EM DESTRAVE', livre:'DESTRANCADO'};
+const stBadge = s => `<span class="st ${s}">${STATUS[s]}</span>`;
+
+const EVT = {
+  abertura:'Tranca cadastrada', protocolo:'Protocolo aberto no SAC', reclamacao:'Reclamação escrita enviada à empresa',
+  resposta:'Empresa respondeu', procon:'Reclamação no Procon / consumidor.gov.br', regulador:'Reclamação no órgão regulador',
+  juizado:'Ação no Juizado Especial', destrancado:'DESTRANCADO ✓', nota:'Anotação'
+};
+const GATILHOS = ['protocolo','reclamacao','procon','regulador']; // iniciam contagem de 10 dias
+const NIVEL = {protocolo:1, reclamacao:1, procon:2, regulador:3, juizado:4};
+
+/* =========================================================
+   5. IDENTIFICADOR DE TRANCA (texto livre -> tranca)
+   ========================================================= */
+function identificar(texto){
+  const t = norm(texto);
+  if (t.trim().length < 3) return [];
+  const palavras = t.split(/[^a-z0-9]+/).filter(w=>w.length>3);
+  return todasTrancas().map(tr => {
+    let s = 0;
+    String(tr.k||'').split(',').map(x=>norm(x).trim()).filter(Boolean).forEach(kw => {
+      if (t.includes(kw)) s += 3 + kw.split(' ').length;
+      else { const pk = kw.split(' ').filter(w=>w.length>3); s += pk.filter(w=>palavras.some(p=>p.startsWith(w.slice(0,5)))).length * 0.8; }
+    });
+    norm(tr.n).split(/\s+/).filter(w=>w.length>4).forEach(w=>{ if (palavras.some(p=>p.startsWith(w.slice(0,5)))) s += 0.6; });
+    return {tr, s};
+  }).filter(x=>x.s>=1.5).sort((a,b)=>b.s-a.s).slice(0,3);
+}
+
+/* =========================================================
+   6. CÉREBRO JURÍDICO — monta diagnóstico, leis, passos, modelos
+   ========================================================= */
+function cerebro(tr, caso){
+  const cat = CATS[tr.c] || CATS.outros;
+  const c = caso || {};
+  const diag = [];
+  diag.push(`<b>Sua tranca:</b> ${h(tr.n)} <span class="muted">(${cat.ic} ${cat.nome})</span>.`);
+  if (c.dataTranca){ const d = diasEntre(c.dataTranca, hoje()); diag.push(`Você trancou/cancelou em <b>${fmtD(c.dataTranca)}</b> — já se passaram <b>${d} dias</b>.`); }
+  if (caso) diag.push(c.temProtocolo==='sim' && c.protocolo ? `✅ Você tem protocolo (<b>${h(c.protocolo)}</b>): é a sua prova mais forte de que pediu.` : '⚠️ Você <b>não tem protocolo</b>. Sua primeira missão é conseguir um (passo 1).');
+  if (c.valor) diag.push(`Valor em disputa: <b>${money(c.valor)}</b>. Se você chegou a pagar algo indevido, pode pedir a devolução em dobro (CDC, art. 42, parágrafo único), salvo engano justificável da empresa.`);
+  if (c.negativado==='sim') diag.push('🚫 Seu nome foi negativado: inclua o pedido de retirada e guarde a consulta do CPF com data. Negativação indevida pode gerar indenização (depende do caso).');
+  if (c.negativado==='naosei') diag.push('❓ Consulte agora seu CPF no Serasa, SPC e Boa Vista (grátis) para saber se houve negativação.');
+  if (tr.d) diag.push(`<b>Leitura do especialista:</b> ${h(tr.d)}`);
+
+  const passos = (cat.passos||[]).concat(tr.c==='mei' ? [] : SAC_PASSOS(cat.reg));
+  const escada = cat.escada ? cat.escada.map(e=>({onde:e[0],como:e[1],link:e[2]})) : [
+    {onde:'1. Empresa (SAC → Ouvidoria)',como:'Protocolo + reclamação escrita com o modelo pronto',link:null},
+    {onde:'2. Procon ou consumidor.gov.br',como:'A empresa tem até 10 dias para responder no consumidor.gov.br',link:'https://www.consumidor.gov.br'},
+    {onde:'3. Órgão regulador: '+cat.reg.nome,como:cat.reg.link?'Reclamação formal no site do órgão':'Este setor não tem agência própria — siga para o Juizado',link:cat.reg.link},
+    {onde:'4. Juizado Especial Cível',como:'Até 20 salários mínimos sem advogado (Lei 9.099/95, art. 9º)',link:null}
+  ];
+
+  const fato = tr.f || 'Em [DATA], ocorreu o seguinte problema: [DESCREVA O PROBLEMA]. Protocolo: [PROTOCOLO]. Valor envolvido: [VALOR].';
+  const pedido = tr.p || cat.pedido;
+  const leisTxt = 'A situação está amparada em: ' + cat.leis.map(l=>l[0]).join('; ') + '.';
+  const anexos = cat.provas.map(p=>`- ${p}`).join('\n');
+  const empresa = '[EMPRESA]';
+  let modelo =
+`À ${empresa} — SAC / Ouvidoria
+Assunto: Reclamação formal — ${tr.n}
+
+Eu, [NOME], CPF [CPF], venho formalizar a seguinte reclamação:
+
+1. O QUE ACONTECEU
+${fato}
+${c.descricao ? '\nDetalhes: ' + c.descricao + '\n' : ''}
+2. FUNDAMENTO LEGAL
+${leisTxt}
+
+3. O QUE EU PEÇO
+${pedido}
+
+Peço resposta por escrito em até 10 (dez) dias. Sem solução nesse prazo, registrarei reclamação no Procon / consumidor.gov.br${cat.reg.link ? ', no órgão regulador (' + cat.reg.nome.split(' (')[0] + ')' : ''} e, se necessário, buscarei o Juizado Especial Cível.
+
+Anexos:
+${anexos}
+
+[CIDADE], [DATA_HOJE].
+
+[NOME]
+CPF [CPF]`;
+  let curto =
+`RECLAMAÇÃO CONTRA: [EMPRESA]
+Consumidor(a): [NOME] — CPF [CPF]
+
+O que aconteceu: ${fato}
+
+Tentativa com a empresa: protocolo [PROTOCOLO], sem solução no prazo.
+
+O que eu peço: ${pedido}
+
+Provas anexadas: ${cat.provas.slice(0,4).join('; ')}.`;
+  modelo = preencher(modelo, c); curto = preencher(curto, c);
+  return {cat, diag, passos, escada, modelo, curto, leis:cat.leis, provas:cat.provas};
+}
+function preencher(txt, c){
+  const map = {
+    '[NOME]': c.pessoa, '[EMPRESA]': c.empresa, '[PROTOCOLO]': c.temProtocolo==='sim' ? c.protocolo : '',
+    '[DATA]': fmtD(c.dataTranca), '[VALOR]': money(c.valor), '[DATA_HOJE]': fmtD(hoje())
+  };
+  for (const [k,v] of Object.entries(map)) if (v) txt = txt.split(k).join(v);
+  return txt;
+}
+const faltando = txt => [...new Set(txt.match(/\[[A-Z_]+\]/g) || [])];
+const realce = txt => h(txt).replace(/\[[A-Z_]+\]/g, m => `<span class="ph">${m}</span>`);
+
+/* =========================================================
+   7. TELAS
+   ========================================================= */
+const app = $('#app');
+function rota(){
+  const [r, a] = location.hash.replace(/^#\/?/,'').split('/');
+  document.querySelectorAll('#nav a').forEach(x=>x.classList.toggle('on', x.dataset.r === (r==='caso'||r==='nova'?'trancas':r||'')));
+  window.scrollTo(0,0);
+  ({'':telaInicio, trancas:telaLista, nova:telaNova, caso:telaCaso, banco:telaBanco, criador:telaCriador, licenca:telaLicenca}[r||''] || telaInicio)(a ? decodeURIComponent(a) : '');
+}
+window.addEventListener('hashchange', rota);
+
+/* --- TELA 1: INÍCIO --- */
+function telaInicio(){
+  const d = load();
+  const abertas = d.casos.filter(c=>c.status!=='livre').length;
+  app.innerHTML = `
+  <section class="hero">
+    <h1>QUAL <span>TRANCA</span> TE PRENDE HOJE?</h1>
+    <p class="sub">Escreva sua dor do seu jeito. O 10TRANCA identifica a tranca, organiza as provas e te entrega o passo a passo e o texto pronto.</p>
+    <div class="dor">
+      <textarea id="dor" placeholder="Ex.: Tranquei a faculdade pelo portal e depois de 6 meses voltou uma cobrança de R$ 179,10..."></textarea>
+      <div class="row" style="justify-content:center;margin-top:10px">
+        <button class="btn pri" id="btnId">🔍 Identificar minha tranca</button>
+        <a class="btn" href="#/nova">Cadastrar direto</a>
+      </div>
+      <div class="chips">${Object.entries(CATS).filter(([k])=>k!=='outros').map(([k,c])=>`<span class="chip" data-cat="${k}">${c.ic} ${c.nome}</span>`).join('')}</div>
+    </div>
+  </section>
+  <div id="res" style="max-width:760px;margin:18px auto 0"></div>
+  ${abertas ? `<div class="card" style="max-width:760px;margin:22px auto 0"><div class="row" style="justify-content:space-between"><div>Você tem <b>${abertas}</b> tranca(s) em aberto.</div><a class="btn sm" href="#/trancas">Ver minhas trancas →</a></div></div>` : ''}
+  <div class="aviso" style="max-width:760px;margin:16px auto 0">🔒 Seus dados ficam <b>só neste aparelho</b> (nada é enviado para servidor). Faça backup no Painel do Criador.</div>`;
+  $('#btnId').onclick = () => {
+    const txt = $('#dor').value; const r = identificar(txt);
+    load().buscas++; save();
+    sessionStorage.setItem('10t_dor', txt);
+    $('#res').innerHTML = r.length ? `<h2>Encontrei estas trancas:</h2>` + r.map((x,i)=>`
+      <div class="card match" data-id="${x.tr.id}">
+        <div class="row" style="justify-content:space-between"><h3>${CATS[x.tr.c]?.ic||'🔐'} ${h(x.tr.n)}</h3><span class="score">${i===0?'MAIS PROVÁVEL':'possível'}</span></div>
+        <div class="muted">${h(x.tr.d)}</div>
+        <div class="row" style="margin-top:10px"><span class="btn sm pri">É essa → cadastrar</span></div>
+      </div>`).join('') + `<p class="muted" style="text-align:center">Não é nenhuma? <a href="#/nova">Cadastre como tranca nova</a> — o 10TRANCA aceita infinitas trancas.</p>`
+      : `<div class="card"><b>Não reconheci essa tranca ainda.</b><p class="muted">Tudo bem: o 10TRANCA aceita trancas novas. Cadastre e o sistema monta o passo a passo com a base do CDC.</p><a class="btn pri" href="#/nova">Cadastrar tranca nova</a></div>`;
+    document.querySelectorAll('.match').forEach(m=>m.onclick=()=>{ const d=load(); d.identificacoes[m.dataset.id]=(d.identificacoes[m.dataset.id]||0)+1; save(); location.hash='#/nova/'+m.dataset.id; });
+  };
+  document.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{ location.hash='#/banco/'+ch.dataset.cat; });
+}
+
+/* --- TELA 2: CADASTRO DA TRANCA --- */
+function telaNova(tipoId){
+  const dor = sessionStorage.getItem('10t_dor') || '';
+  const opts = Object.entries(CATS).map(([k,c])=>`<optgroup label="${c.ic} ${c.nome}">${todasTrancas().filter(t=>t.c===k).map(t=>`<option value="${t.id}" ${t.id===tipoId?'selected':''}>${h(t.n)}</option>`).join('')}</optgroup>`).join('');
+  app.innerHTML = `
+  <h1>Cadastrar tranca</h1><p class="sub">Preencha o que souber. Pode editar depois.</p>
+  <form id="f" class="card">
+    <div class="grid g2">
+      <div><label>Nome completo de quem está preso(a) *</label><input type="text" name="pessoa" required placeholder="Nome como no documento"></div>
+      <div><label>Empresa / quem te prende *</label><input type="text" name="empresa" required placeholder="Ex.: Faculdade X"></div>
+      <div><label>Tipo da tranca *</label><select name="tipo" required><option value="">Escolha…</option>${opts}<option value="__nova">➕ Nova tranca (não está na lista)</option></select></div>
+      <div id="novaBox" style="display:none"><label>Nome da nova tranca</label><input type="text" name="novaNome" placeholder="Ex.: Cartório não entrega certidão"></div>
+      <div><label>Data em que trancou / cancelou / aconteceu</label><input type="date" name="dataTranca"></div>
+      <div><label>Valor cobrado (R$)</label><input type="number" step="0.01" min="0" name="valor" placeholder="179.10"></div>
+      <div><label>Tem protocolo?</label><select name="temProtocolo"><option value="nao">Não</option><option value="sim">Sim</option></select></div>
+      <div id="protoBox" style="display:none"><label>Número do protocolo</label><input type="text" name="protocolo"></div>
+      <div><label>Foi negativado (nome sujo)?</label><select name="negativado"><option value="nao">Não</option><option value="sim">Sim</option><option value="naosei">Não sei</option></select></div>
+    </div>
+    <label>Conte o que aconteceu</label><textarea name="descricao">${h(dor)}</textarea>
+    <label>Provas (prints, PDFs, fotos — ficam só neste aparelho)</label><input type="file" name="provas" multiple accept="image/*,.pdf,.doc,.docx,.txt">
+    <div class="row" style="margin-top:16px"><button class="btn pri" type="submit">🔓 Salvar e gerar o destrave</button><a class="btn" href="#/">Cancelar</a></div>
+  </form>`;
+  const f = $('#f');
+  f.tipo.onchange = () => $('#novaBox').style.display = f.tipo.value==='__nova' ? 'block':'none';
+  f.temProtocolo.onchange = () => $('#protoBox').style.display = f.temProtocolo.value==='sim' ? 'block':'none';
+  f.onsubmit = async e => {
+    e.preventDefault();
+    const d = load();
+    let tipo = f.tipo.value;
+    if (tipo==='__nova'){
+      const nome = f.novaNome.value.trim(); if (!nome) { toast('Dê um nome para a nova tranca'); return; }
+      tipo = 'c-'+uid(); d.custom.push({id:tipo, n:nome, c:'outros', k:norm(nome).split(/\s+/).filter(w=>w.length>3).join(','), d:'', f:'', custom:true});
+    }
+    const caso = {
+      id: uid(), pessoa:f.pessoa.value.trim(), empresa:f.empresa.value.trim(), tipo,
+      dataTranca:f.dataTranca.value, valor:f.valor.value ? Number(f.valor.value) : '',
+      temProtocolo:f.temProtocolo.value, protocolo:f.protocolo.value.trim(), negativado:f.negativado.value,
+      descricao:f.descricao.value.trim(), status:'preso', criadoEm:hoje(),
+      eventos:[{id:uid(), tipo:'abertura', data:hoje(), nota:'Tranca cadastrada no 10TRANCA'}]
+    };
+    if (caso.dataTranca) caso.eventos.unshift({id:uid(), tipo:'nota', data:caso.dataTranca, nota:'Data em que trancou/cancelou/aconteceu'});
+    if (caso.temProtocolo==='sim' && caso.protocolo) caso.eventos.push({id:uid(), tipo:'nota', data:hoje(), nota:'Protocolo informado: '+caso.protocolo});
+    d.casos.unshift(caso); save();
+    for (const file of f.provas.files) { try { await IDB.put({id:uid(), casoId:caso.id, nome:file.name, tipo:file.type, tamanho:file.size, data:hoje(), blob:file}); } catch(err){ toast('Não consegui guardar uma prova'); } }
+    sessionStorage.removeItem('10t_dor');
+    location.hash = '#/caso/'+caso.id;
+  };
+}
+
+/* --- TELA 3: MINHAS TRANCAS (lista) --- */
+function telaLista(){
+  const d = load();
+  const cont = s => d.casos.filter(c=>c.status===s).length;
+  app.innerHTML = `
+  <div class="row" style="justify-content:space-between"><div><h1>Minhas Trancas</h1><p class="sub">Vermelho = preso · Amarelo = em destrave · Verde = destrancado</p></div><a class="btn pri" href="#/">➕ Nova tranca</a></div>
+  <div class="grid g3" style="margin-bottom:14px">
+    <div class="kpi"><div class="v" style="color:var(--red)">${cont('preso')}</div><div class="l">Presos</div></div>
+    <div class="kpi"><div class="v" style="color:var(--yel)">${cont('destrave')}</div><div class="l">Em destrave</div></div>
+    <div class="kpi"><div class="v" style="color:var(--grn)">${cont('livre')}</div><div class="l">Destrancados</div></div>
+  </div>
+  <div class="row" style="margin-bottom:12px"><input type="text" id="q" placeholder="Buscar por nome, empresa ou tranca…" style="max-width:380px"><select id="fs" style="max-width:200px"><option value="">Todos os status</option><option value="preso">Presos</option><option value="destrave">Em destrave</option><option value="livre">Destrancados</option></select></div>
+  <div id="lista"></div>`;
+  const pinta = () => {
+    const q = norm($('#q').value), fs = $('#fs').value;
+    const L = d.casos.filter(c => (!fs || c.status===fs) && (!q || norm(c.pessoa+' '+c.empresa+' '+tranca(c.tipo).n).includes(q)));
+    $('#lista').innerHTML = L.length ? L.map(c=>{ const p = prazo(c); return `
+      <a class="card bar-l ${c.status}" href="#/caso/${c.id}" style="display:block;text-decoration:none;color:inherit">
+        <div class="row" style="justify-content:space-between"><h3>${CATS[tranca(c.tipo).c]?.ic||'🔐'} ${h(tranca(c.tipo).n)}</h3>${stBadge(c.status)}</div>
+        <div class="muted">${h(c.pessoa)} × ${h(c.empresa)} ${c.valor?'· '+money(c.valor):''} · ${p.txt}</div>
+      </a>`; }).join('') : `<div class="empty">Nenhuma tranca aqui ainda. <a href="#/">Comece pela tela inicial</a>.</div>`;
+  };
+  $('#q').oninput = pinta; $('#fs').onchange = pinta; pinta();
+}
+
+/* Prazo de 10 dias a partir do último acionamento */
+function prazo(c){
+  if (c.status==='livre') return {txt:'Destrancado ✓', dias:null, ini:null};
+  const ev = (c.eventos||[]).filter(e=>GATILHOS.includes(e.tipo)).sort((a,b)=>a.data<b.data?1:-1)[0];
+  if (!ev) return {txt:'Prazo ainda não iniciado — envie a reclamação', dias:null, ini:null};
+  const pass = diasEntre(ev.data, hoje()), rest = 10 - pass;
+  return {txt: rest>=0 ? `Dia ${Math.max(pass,0)} de 10 (${EVT[ev.tipo]})` : `Prazo vencido há ${-rest} dia(s) — suba um degrau`, dias:pass, ini:ev, vence:addDias(ev.data,10)};
+}
+function proximoDegrau(c){
+  const n = Math.max(0, ...(c.eventos||[]).map(e=>NIVEL[e.tipo]||0));
+  return Math.min(n,3); // índice do próximo degrau na escada (0..3)
+}
+
+/* --- TELA 4: PAINEL DA TRANCA + CÉREBRO JURÍDICO --- */
+async function telaCaso(id){
+  const d = load(); const c = d.casos.find(x=>x.id===id);
+  if (!c){ app.innerHTML = '<div class="empty">Tranca não encontrada. <a href="#/trancas">Voltar</a></div>'; return; }
+  const tr = tranca(c.tipo), cb = cerebro(tr, c), p = prazo(c), prox = proximoDegrau(c);
+  const checks = d.checks[c.id] || {};
+  const barras = Array.from({length:10},(_,i)=>{ if (c.status==='livre') return '<i class="ok"></i>'; if (p.dias===null) return '<i></i>'; return `<i class="${p.dias>10?'x':(i<p.dias?'u':'')}"></i>`; }).join('');
+  const evs = (c.eventos||[]).slice().sort((a,b)=>a.data<b.data?-1:1);
+  app.innerHTML = `
+  <a href="#/trancas" class="muted noprint">← Minhas trancas</a>
+  <div class="card bar-l ${c.status}" style="margin-top:10px">
+    <div class="row" style="justify-content:space-between;align-items:flex-start">
+      <div><h1 style="font-size:24px">${cb.cat.ic} ${h(tr.n)}</h1><div class="muted">${h(c.pessoa)} × <b>${h(c.empresa)}</b> ${c.valor?'· Valor: <b>'+money(c.valor)+'</b>':''} ${c.temProtocolo==='sim'&&c.protocolo?'· Protocolo: '+h(c.protocolo):''}</div></div>
+      <div style="text-align:right">${stBadge(c.status)}<div class="noprint" style="margin-top:8px"><select id="st" style="width:auto"><option value="preso">🔴 Preso</option><option value="destrave">🟡 Em destrave</option><option value="livre">🟢 Destrancado</option></select></div></div>
+    </div>
+    <h3 style="margin-top:14px">⏱️ Contagem de 10 dias</h3>
+    <div class="prazo">${barras}</div>
+    <div class="muted">${p.txt}${p.vence && c.status!=='livre' ? ' · vence em <b>'+fmtD(p.vence)+'</b>':''}${p.dias!==null && p.dias>10 && c.status!=='livre' ? ` · Próximo degrau: <b>${h(cb.escada[prox]?.onde||'')}</b>`:''}</div>
+  </div>
+
+  <div class="tabs noprint" id="tabs">
+    <button data-t="diag" class="on">🧠 Diagnóstico</button><button data-t="lei">⚖️ O que a lei diz</button><button data-t="passos">🪜 Passo a passo</button>
+    <button data-t="modelo">📄 Modelo pronto</button><button data-t="provas">📎 Provas</button><button data-t="linha">🕒 Linha do tempo</button>
+  </div>
+
+  <div class="tabpane" data-p="diag"><div class="card">${cb.diag.map(x=>`<p style="margin:6px 0">${x}</p>`).join('')}</div>
+    <h3>Escalada (onde ir, em ordem)</h3><div class="escada">${cb.escada.map((e,i)=>`<div class="degrau ${i===prox&&c.status!=='livre'?'agora':''} ${i<prox?'feito':''}"><div class="n">${i+1}</div><div><b>${h(e.onde)}</b>${i===prox&&c.status!=='livre'?' <span class="score">← VOCÊ ESTÁ AQUI</span>':''}<div class="muted">${h(e.como)} ${e.link?`· <a href="${e.link}" target="_blank" rel="noopener">abrir site</a>`:''}</div></div></div>`).join('')}</div>
+    <div class="aviso">⚠️ Isso é informação geral, não é promessa de resultado. Cada caso depende do contrato e das provas; em situações complexas, procure a Defensoria Pública, um advogado ou o Procon.</div></div>
+
+  <div class="tabpane" data-p="lei" hidden><div class="card">${cb.leis.map(l=>`<div class="lei"><b>${h(l[0])}</b><br>${h(l[1])}</div>`).join('')}${tr.d?`<div class="lei"><b>Específico desta tranca</b><br>${h(tr.d)}</div>`:''}</div>
+    <div class="aviso">⚠️ Isso é informação geral, não é promessa de resultado.</div></div>
+
+  <div class="tabpane" data-p="passos" hidden><div class="card"><ol class="passos">${cb.passos.map(x=>`<li>${x}</li>`).join('')}</ol></div>
+    <h3>Lista de provas — marque o que você já tem</h3><div class="card">${cb.provas.map((pv,i)=>`<label class="ck" style="font-weight:400;color:var(--tx)"><input type="checkbox" data-ck="${i}" ${checks[i]?'checked':''}> ${h(pv)}</label>`).join('')}</div>
+    <div class="aviso">⚠️ Isso é informação geral, não é promessa de resultado.</div></div>
+
+  <div class="tabpane" data-p="modelo" hidden>
+    <div class="card"><div class="row" style="justify-content:space-between"><h3>Reclamação formal para a empresa</h3><button class="btn sm pri" id="cp1">📋 Copiar</button></div>
+      ${faltando(cb.modelo).length?`<p class="muted">Falta preencher à mão: ${faltando(cb.modelo).map(x=>`<span class="ph">${x}</span>`).join(' ')}</p>`:''}
+      <textarea class="modelo" id="m1" rows="22">${h(cb.modelo)}</textarea></div>
+    <div class="card"><div class="row" style="justify-content:space-between"><h3>Modelo curto para Procon / consumidor.gov.br</h3><button class="btn sm pri" id="cp2">📋 Copiar</button></div>
+      <textarea class="modelo" id="m2" rows="12">${h(cb.curto)}</textarea></div>
+    <div class="aviso">⚠️ Isso é informação geral, não é promessa de resultado. Revise o texto antes de enviar.</div></div>
+
+  <div class="tabpane" data-p="provas" hidden><div class="card"><div id="provasL" class="muted">Carregando…</div>
+    <label>Adicionar provas</label><input type="file" id="novasProvas" multiple accept="image/*,.pdf,.doc,.docx,.txt"></div></div>
+
+  <div class="tabpane" data-p="linha" hidden>
+    <div class="card"><div class="tl">${evs.map(e=>`<div class="ev ${e.tipo==='destrancado'?'fim':''}"><b>${fmtD(e.data)} — ${h(EVT[e.tipo]||e.tipo)}</b><span class="muted">${h(e.nota||'')}</span> <a href="#" class="muted noprint" data-del="${e.id}">remover</a></div>`).join('')}</div></div>
+    <div class="card noprint"><h3>Registrar novo passo</h3><div class="grid g3">
+      <div><label>O que aconteceu</label><select id="evT">${Object.entries(EVT).filter(([k])=>k!=='abertura').map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div>
+      <div><label>Data</label><input type="date" id="evD" value="${hoje()}"></div>
+      <div><label>Observação</label><input type="text" id="evN" placeholder="Ex.: protocolo 12345"></div></div>
+      <div class="row" style="margin-top:10px"><button class="btn pri" id="evAdd">Adicionar à linha do tempo</button></div></div></div>
+
+  <div class="row noprint" style="margin-top:18px"><button class="btn" onclick="window.print()">🖨️ Imprimir / salvar PDF do caso</button><button class="btn dng" id="del">Excluir tranca</button></div>`;
+
+  $('#st').value = c.status;
+  $('#st').onchange = e => { c.status = e.target.value; if (c.status==='livre') c.eventos.push({id:uid(),tipo:'destrancado',data:hoje(),nota:'Marcado como destrancado'}); save(); telaCaso(id); };
+  document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b)); document.querySelectorAll('.tabpane').forEach(pn=>pn.hidden = pn.dataset.p!==b.dataset.t); });
+  document.querySelectorAll('[data-ck]').forEach(ch=>ch.onchange=()=>{ d.checks[c.id] = d.checks[c.id]||{}; d.checks[c.id][ch.dataset.ck]=ch.checked; save(); });
+  $('#cp1').onclick = () => copiar($('#m1').value); $('#cp2').onclick = () => copiar($('#m2').value);
+  $('#evAdd').onclick = () => {
+    const tipo = $('#evT').value;
+    c.eventos.push({id:uid(), tipo, data:$('#evD').value||hoje(), nota:$('#evN').value.trim()});
+    if (tipo==='destrancado') c.status='livre'; else if (c.status==='preso' && NIVEL[tipo]) c.status='destrave';
+    save(); telaCaso(id); setTimeout(()=>document.querySelector('[data-t=linha]').click(),0);
+  };
+  document.querySelectorAll('[data-del]').forEach(a=>a.onclick=e=>{ e.preventDefault(); c.eventos=c.eventos.filter(x=>x.id!==a.dataset.del); save(); telaCaso(id); setTimeout(()=>document.querySelector('[data-t=linha]').click(),0); });
+  $('#del').onclick = async () => { if (!await confirmar('Excluir esta tranca e as provas dela deste aparelho? Não dá para desfazer.')) return; d.casos=d.casos.filter(x=>x.id!==id); delete d.checks[id]; save(); try{ for (const pv of await IDB.byCaso(id)) await IDB.del(pv.id); }catch(e){} location.hash='#/trancas'; };
+  $('#novasProvas').onchange = async e => { for (const file of e.target.files) { try{ await IDB.put({id:uid(), casoId:c.id, nome:file.name, tipo:file.type, tamanho:file.size, data:hoje(), blob:file}); }catch(err){ toast('Erro ao guardar prova'); } } listarProvas(c.id); };
+  listarProvas(c.id);
+}
+async function listarProvas(casoId){
+  const el = $('#provasL'); if (!el) return;
+  try {
+    const L = await IDB.byCaso(casoId);
+    el.innerHTML = L.length ? L.map(pv=>`<div class="prova"><span>📎 ${h(pv.nome)} <span class="muted">· ${(pv.tamanho/1024).toFixed(0)} KB · ${fmtD(pv.data)}</span></span><span class="row"><button class="btn sm" data-ver="${pv.id}">Abrir</button><button class="btn sm dng" data-rm="${pv.id}">Remover</button></span></div>`).join('') : 'Nenhuma prova anexada ainda. Prints, PDFs e fotos ficam guardados só neste aparelho.';
+    el.querySelectorAll('[data-ver]').forEach(b=>b.onclick=async()=>{ const pv = await IDB.get(b.dataset.ver); const u = URL.createObjectURL(pv.blob); window.open(u,'_blank'); setTimeout(()=>URL.revokeObjectURL(u),60000); });
+    el.querySelectorAll('[data-rm]').forEach(b=>b.onclick=async()=>{ if(!await confirmar('Remover esta prova?')) return; await IDB.del(b.dataset.rm); listarProvas(casoId); });
+  } catch(e) { el.textContent = 'Este navegador não permite guardar arquivos. Guarde as provas numa pasta do computador.'; }
+}
+
+/* --- TELA 5: BANCO DE TRANCAS --- */
+function telaBanco(catSel){
+  const d = load();
+  app.innerHTML = `
+  <h1>Banco de Trancas</h1><p class="sub">${TRANCAS.length} trancas mapeadas + ${d.custom.length} criadas por você. O 10 é simbólico: o banco aceita trancas infinitas.</p>
+  <div class="row" style="margin-bottom:12px"><input type="text" id="bq" placeholder="Buscar tranca…" style="max-width:340px">
+    <select id="bc" style="max-width:240px"><option value="">Todas as áreas</option>${Object.entries(CATS).map(([k,c])=>`<option value="${k}" ${k===catSel?'selected':''}>${c.ic} ${c.nome}</option>`).join('')}</select>
+    <button class="btn pri" id="bNova">➕ Adicionar tranca ao banco</button></div>
+  <div id="bl" class="grid g2"></div>`;
+  const pinta = () => {
+    const q = norm($('#bq').value), cs = $('#bc').value;
+    const L = todasTrancas().filter(t=>(!cs||t.c===cs) && (!q || norm(t.n+' '+t.k+' '+t.d).includes(q)));
+    $('#bl').innerHTML = L.map(t=>`<div class="card"><div class="row" style="justify-content:space-between"><h3>${CATS[t.c]?.ic||'🔐'} ${h(t.n)}</h3>${t.custom?'<span class="score">SUA</span>':''}</div><div class="muted">${h(t.d||'Tranca personalizada — o 10TRANCA usa a base geral do CDC.')}</div>
+      <div class="row" style="margin-top:10px"><a class="btn sm pri" href="#/nova/${t.id}">Usar esta tranca</a><button class="btn sm" data-ver="${t.id}">Ver cérebro jurídico</button>${t.custom?`<button class="btn sm dng" data-rmc="${t.id}">Excluir</button>`:''}</div></div>`).join('') || '<div class="empty">Nada encontrado.</div>';
+    document.querySelectorAll('[data-ver]').forEach(b=>b.onclick=()=>{ const t=tranca(b.dataset.ver), cb=cerebro(t,null);
+      modal(`<h2 style="margin-top:0">${cb.cat.ic} ${h(t.n)}</h2>${cb.diag.map(x=>`<p>${x}</p>`).join('')}<h3>O que a lei diz</h3>${cb.leis.map(l=>`<div class="lei"><b>${h(l[0])}</b><br>${h(l[1])}</div>`).join('')}<h3>Passo a passo</h3><ol class="passos">${cb.passos.map(x=>`<li>${x}</li>`).join('')}</ol><h3>Modelo (com campos para preencher)</h3><div class="modelo">${realce(cb.modelo)}</div><div class="aviso">⚠️ Isso é informação geral, não é promessa de resultado.</div>`); });
+    document.querySelectorAll('[data-rmc]').forEach(b=>b.onclick=async()=>{ if(!await confirmar('Excluir esta tranca do banco?')) return; d.custom=d.custom.filter(x=>x.id!==b.dataset.rmc); save(); pinta(); });
+  };
+  $('#bq').oninput = pinta; $('#bc').onchange = pinta; pinta();
+  $('#bNova').onclick = () => {
+    modal(`<h2 style="margin-top:0">Nova tranca no banco</h2>
+      <label>Nome da tranca</label><input type="text" id="nn" placeholder="Ex.: Cartório não entrega certidão">
+      <label>Área</label><select id="nc">${Object.entries(CATS).map(([k,c])=>`<option value="${k}">${c.ic} ${c.nome}</option>`).join('')}</select>
+      <label>Palavras-chave (separadas por vírgula)</label><input type="text" id="nk" placeholder="cartorio, certidao, documento">
+      <label>Dica do especialista (o que a lei diz neste caso)</label><textarea id="nd"></textarea>
+      <label>Frase do "o que aconteceu" para o modelo (use [DATA], [VALOR], [PROTOCOLO])</label><textarea id="nf"></textarea>
+      <div class="row" style="margin-top:10px"><button class="btn pri" id="nsv">Salvar no banco</button></div>`);
+    $('#nsv').onclick = () => { const n=$('#nn').value.trim(); if(!n){toast('Dê um nome');return;}
+      d.custom.push({id:'c-'+uid(), n, c:$('#nc').value, k:norm($('#nk').value), d:$('#nd').value.trim(), f:$('#nf').value.trim(), custom:true}); save(); fecharModal(); pinta(); toast('Tranca adicionada ✓'); };
+  };
+}
+
+/* --- TELA 6: PAINEL DO CRIADOR --- */
+function telaCriador(){
+  const d = load(), C = d.casos;
+  const n = s => C.filter(c=>c.status===s).length;
+  const tot = C.length, livres = n('livre');
+  const emDisputa = C.filter(c=>c.status!=='livre').reduce((a,c)=>a+(Number(c.valor)||0),0);
+  const destravado = C.filter(c=>c.status==='livre').reduce((a,c)=>a+(Number(c.valor)||0),0);
+  const porTipo = {}; C.forEach(c=>porTipo[c.tipo]=(porTipo[c.tipo]||0)+1);
+  Object.entries(d.identificacoes).forEach(([k,v])=>porTipo[k]=(porTipo[k]||0)+v);
+  const rank = Object.entries(porTipo).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  const max = rank[0]?.[1]||1;
+  const porCat = {}; C.forEach(c=>{ const k=tranca(c.tipo).c; porCat[k]=(porCat[k]||0)+1; });
+  app.innerHTML = `
+  <h1>Painel do Criador</h1><p class="sub">Qual tranca mais aparece, quantos destrancados e conteúdo pronto para vídeo.</p>
+  <div class="grid g4">
+    <div class="kpi"><div class="v">${tot}</div><div class="l">Trancas cadastradas</div></div>
+    <div class="kpi"><div class="v" style="color:var(--grn)">${livres}</div><div class="l">Destrancados</div></div>
+    <div class="kpi"><div class="v">${tot?Math.round(livres/tot*100):0}%</div><div class="l">Taxa de destrave</div></div>
+    <div class="kpi"><div class="v">${d.buscas}</div><div class="l">Dores digitadas</div></div>
+    <div class="kpi"><div class="v" style="font-size:20px">${money(emDisputa)||'R$ 0,00'}</div><div class="l">Em disputa (abertas)</div></div>
+    <div class="kpi"><div class="v" style="font-size:20px;color:var(--grn)">${money(destravado)||'R$ 0,00'}</div><div class="l">Valor destrancado</div></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>🏆 Trancas que mais aparecem</h3>${rank.length?rank.map(([k,v])=>`<div class="hbar"><span class="t" title="${h(tranca(k).n)}">${h(tranca(k).n)}</span><span class="b"><i style="width:${v/max*100}%"></i></span><span class="n">${v}</span><button class="btn sm" data-vid="${k}">🎬</button></div>`).join(''):'<p class="muted">Ainda sem dados. Cadastre trancas para ver o ranking.</p>'}</div>
+    <div class="card"><h3>🟥🟨🟩 Situação</h3>
+      ${['preso','destrave','livre'].map(s=>`<div class="hbar"><span class="t">${STATUS[s]}</span><span class="b"><i style="width:${tot?n(s)/tot*100:0}%;background:var(--${s==='preso'?'red':s==='destrave'?'yel':'grn'})"></i></span><span class="n">${n(s)}</span></div>`).join('')}
+      <h3 style="margin-top:14px">Por área</h3>${Object.entries(porCat).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="hbar"><span class="t">${CATS[k]?.ic||''} ${CATS[k]?.nome||k}</span><span class="b"><i style="width:${v/tot*100}%"></i></span><span class="n">${v}</span></div>`).join('')||'<p class="muted">—</p>'}</div>
+  </div>
+  <div class="card"><h3>🎬 Transformar em vídeo (roteiro de 30s)</h3><div class="row"><select id="vt" style="max-width:420px">${todasTrancas().map(t=>`<option value="${t.id}">${h(t.n)}</option>`).join('')}</select><button class="btn pri" id="vg">Transformar em vídeo</button></div>
+    <p class="muted">O roteiro nunca usa nomes ou dados das pessoas — só a tranca e os números agregados.</p></div>
+  <div class="card"><h3>💾 Backup</h3><p class="muted">Os dados ficam só neste navegador. Exporte com frequência (as provas em arquivo não entram no backup — guarde numa pasta).</p>
+    <div class="row"><button class="btn" id="bk">⬇️ Exportar backup (.json)</button><label class="btn" style="margin:0">⬆️ Importar backup<input type="file" id="imp" accept=".json" hidden></label><button class="btn dng" id="zr">Apagar tudo</button></div></div>`;
+  document.querySelectorAll('[data-vid]').forEach(b=>b.onclick=()=>roteiro(b.dataset.vid));
+  $('#vg').onclick = () => roteiro($('#vt').value);
+  $('#bk').onclick = () => { const blob = new Blob([JSON.stringify({app:'10TRANCA',copyright:'© 2026 JOÃO SILVÉRIO DE MOURA JÚNIOR - 10TRANCA. Todos os direitos reservados.',exportadoEm:new Date().toISOString(),dados:d},null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='10tranca-backup-'+hoje()+'.json'; a.click(); toast('Se o download não começar, abra o 10TRANCA pelo seu site do GitHub'); };
+  $('#imp').onchange = async e => { try { const j = JSON.parse(await e.target.files[0].text()); if (!j.dados || !Array.isArray(j.dados.casos)) throw 0; if (!await confirmar('Substituir os dados atuais pelo backup?')) return; MEM = Object.assign({casos:[],custom:[],identificacoes:{},buscas:0,checks:{}}, j.dados); save(); telaCriador(); toast('Backup importado ✓'); } catch(_) { toast('Arquivo de backup inválido'); } };
+  $('#zr').onclick = async () => { if (!await confirmar('Apagar TODAS as trancas deste aparelho? Não dá para desfazer.')) return; MEM = {casos:[],custom:[],identificacoes:{},buscas:0,checks:{}}; save(); telaCriador(); };
+}
+function roteiro(id){
+  const t = tranca(id), cb = cerebro(t,null), d = load();
+  const qtd = d.casos.filter(c=>c.tipo===id).length + (d.identificacoes[id]||0);
+  const lei = cb.leis[0];
+  const txt =
+`ROTEIRO 10TRANCA — 30 SEGUNDOS
+Tranca: ${t.n}
+
+[0–3s] GANCHO (olhando para a câmera)
+"${t.g || 'Você está preso(a) nessa: ' + t.n.toLowerCase() + '?'}"
+Texto na tela: 🔒 ${t.n.toUpperCase()}
+
+[3–8s] A DOR
+"${qtd>1 ? qtd + ' pessoas já chegaram no 10TRANCA com essa mesma tranca.' : 'Muita gente fica presa nisso e acha que não tem saída.'}"
+
+[8–15s] A TRANCA TEM NOME
+"Isso tem nome e tem chave: ${t.d ? t.d.split('. ')[0] + '.' : 'o Código de Defesa do Consumidor está do seu lado.'}"
+
+[15–22s] O QUE A LEI DIZ
+"${lei[0]}: ${lei[1]}"
+Texto na tela: ⚖️ ${lei[0]}
+
+[22–27s] O PRIMEIRO PASSO
+"Passo 1: pede o número de protocolo. Passo 2: manda a reclamação por escrito e conta 10 dias."
+
+[27–30s] CHAMADA
+"Escreve sua dor no 10TRANCA e pega o modelo pronto. Segue para mais destraves. 🔓"
+
+LEGENDA: ${t.g || t.n} Salva esse vídeo e manda pra quem precisa. 🔓
+#10TRANCA #DireitoDoConsumidor #Destrave #${(CATS[t.c]?.nome||'Consumidor').replace(/[^A-Za-zÀ-ú]/g,'')}
+
+Aviso no vídeo: "Informação geral, não é promessa de resultado."
+© 2026 JOÃO SILVÉRIO DE MOURA JÚNIOR - 10TRANCA. Todos os direitos reservados.`;
+  modal(`<h2 style="margin-top:0">🎬 Roteiro de 30s</h2><textarea class="modelo" id="rt" rows="26">${h(txt)}</textarea><div class="row" style="margin-top:10px"><button class="btn pri" onclick="copiar(document.getElementById('rt').value)">📋 Copiar roteiro</button></div>`);
+}
+
+/* --- TELA 7: LICENÇA --- */
+function telaLicenca(){
+  app.innerHTML = `
+  <h1>Licença e Autoria</h1><p class="sub">Proteção da criação original 10TRANCA.</p>
+  <div class="licbox">
+    <h3 style="color:var(--ouro2)">LICENÇA PROVISÓRIA 10TRANCA</h3>
+    <p>LICENÇA PROVISÓRIA 10TRANCA - Este sistema, nome, conceito e conteúdo são de propriedade exclusiva de JOÃO SILVÉRIO DE MOURA JÚNIOR. Está em processo de oficialização junto ao órgão competente (INPI - Instituto Nacional da Propriedade Industrial para a marca 10TRANCA e registro de software). Qualquer cópia, uso, venda ou reprodução sem autorização do autor é proibida e sujeita às penalidades da Lei 9.610/98 (Direitos Autorais) e Lei 9.279/96 (Propriedade Industrial).</p>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>Ficha de autoria</h3>
+    <p><b>Autor e criador original:</b> JOÃO SILVÉRIO DE MOURA JÚNIOR<br><b>Data de criação:</b> 07 de dezembro de 2026<br><b>Obra:</b> 10TRANCA — CRM de Destrave<br><b>Conceito:</b> "10 trancas do mundo que prendem as pessoas, e 1 sistema para destrancar todas, com passo a passo e modelo pronto, como se fosse um especialista conversando."</p>
+    <p class="muted">Também se aplica a Lei 9.609/98 (Lei do Software), que protege programas de computador.</p>
+  </div>
+  <div class="card"><h3>Aviso ao usuário</h3><p class="muted">O 10TRANCA oferece informação geral sobre direitos do consumidor e modelos de texto. Não é consultoria jurídica, não é promessa de resultado e não substitui advogado ou Defensoria Pública. Os dados digitados ficam armazenados apenas no seu aparelho.</p></div>`;
+}
+
+rota();
+</script>
+</body>
+</html>
