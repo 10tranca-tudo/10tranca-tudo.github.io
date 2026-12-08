@@ -1816,6 +1816,7 @@ const PDATA = {
   {id:'pe-docs',a:'casa',t:'DNI y pasaporte',r:'El DNI lo emite el RENIEC; el pasaporte, Migraciones.',passos:['Revisa requisitos y paga la tasa.','Agenda la cita.'],onde:[['RENIEC','https://www.gob.pe/reniec'],['Migraciones','https://www.gob.pe/migraciones']],erros:['Pagar a tramitadores.'],pro:'No suele hacer falta.'},
   VISTO_EUA_ES('pe','es-pe','Lima'), MERCOSUR_BR]}
 };
+function frase1(t){ const re=/\. (?=[A-ZÁÉÍÓÚÑ¿¡])/g; let m; while((m=re.exec(t))){ const antes=t.slice(0,m.index).split(' ').pop(); if(!/^[A-Z.]{1,4}$/.test(antes)) return t.slice(0,m.index+1); } return t; }
 function eh(s){ return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function uiL(){ return UI[PAISES[PAIS].l] || UI.pt; }
 function ajudaBox(){ const u = uiL(); const div = document.createElement('div'); div.className='card noprint'; div.style.marginTop='16px';
@@ -1840,7 +1841,7 @@ function telaPais(){ const P = PDATA[PAIS], u = uiL(), lg = PAISES[PAIS].l, A = 
     <h2>${u.pro}</h2><div class="card"><p style="margin:0">${eh(g.pro)}</p></div><div class="aviso">${u.aviso}</div>`;
     A.appendChild(ajudaBox()); window.scrollTo(0,0); return; }
   A.innerHTML = `<section class="hero" style="padding-top:18px"><img class="home-logo" src="${LOGOS.pt.hero}" width="720" height="720" alt="" decoding="async"><h1>${u.titulo}</h1><p class="sub">${PAISES[PAIS].f} ${eh(P.intro)}</p></section>
-  ${Object.entries(AREAS).filter(([k])=>P.g.some(x=>x.a===k)).map(([k,a])=>`<h2>${a.ic} ${a[lg]}</h2><div class="grid g2">${P.g.filter(x=>x.a===k).map(x=>`<a class="card guia-card" href="#/g/${x.id}"><h3>${eh(x.t)}</h3><p class="muted" style="margin:0">${eh(x.r.split('. ')[0])}.</p></a>`).join('')}</div>`).join('')}
+  ${Object.entries(AREAS).filter(([k])=>P.g.some(x=>x.a===k)).map(([k,a])=>`<h2>${a.ic} ${a[lg]}</h2><div class="grid g2">${P.g.filter(x=>x.a===k).map(x=>`<a class="card guia-card" href="#/g/${x.id}"><h3>${eh(x.t)}</h3><p class="muted" style="margin:0">${eh(frase1(x.r))}</p></a>`).join('')}</div>`).join('')}
   <div class="aviso">🔒 ${u.aviso}</div>`; }
 /* Guias novos do Brasil (visto EUA detalhado, Europa, Portugal) */
 (function(){ (G_NOVOS_BR||[]).forEach(n=>{ const g = Object.assign({c:'viagem'}, n); const i = GUIAS.findIndex(x=>x.id===g.id); if (i>=0) GUIAS[i]=g; else GUIAS.push(g); }); })();
@@ -1898,7 +1899,7 @@ function abrirUrgencia(motivo){ const u = URG_UI[urgLang()] || URG_UI.pt, L = UR
    ========================================================= */
 function marcaPais(){ const br = PAIS==='br', lg = PAISES[PAIS].l;
   const lt = document.getElementById('logoTxt'); if (lt) lt.innerHTML = br ? '10<b>TRANCA</b>' : '<span style="color:var(--ouro)">UN</span>10<span style="color:var(--ouro)">CKALL</span>';
-  const li = document.getElementById('logoIco'); if (li) li.style.display = br ? '' : 'none';
+  const li = document.getElementById('logoIco'); if (li) { li.style.display = ''; li.src = br ? LOGOS.pt.ico : LOGOS.en.ico; }
   const fm = document.getElementById('footMarca'); if (fm) fm.textContent = br ? '10TRANCA' : 'UN10CKALL';
   const fc = document.getElementById('footCopy'); if (fc) fc.lastChild.textContent = {pt:'. Todos os direitos reservados.',ptpt:'. Todos os direitos reservados.',en:'. All rights reserved.',es:'. Todos los derechos reservados.'}[lg];
   if (!br) { const fl = document.getElementById('footLic'); if (fl) fl.innerHTML = {ptpt:'O UN10CKALL dá informação geral e não substitui advogado.',en:'UN10CKALL gives general information and does not replace a lawyer.',es:'UN10CKALL da información general y no sustituye a un abogado.'}[lg]; }
@@ -1919,7 +1920,7 @@ const C_AREAS = [
  {k:'moradia',ic:'🏠',re:/(aluguel|despejo|inquilin|senhorio|renda em atraso|moradia|condominio|vou ficar sem casa|evict|landlord|rent is late|late on rent|alquiler|renta atrasad|debo la renta|pagar la renta|desalojo|casero|arrendador|desahucio)/,
   n:{pt:'Moradia',ptpt:'Habitação',en:'Housing',es:'Vivienda'},
   d:{pt:'Converse logo com o dono ou a imobiliária e proponha um acordo por escrito. Nunca ignore uma ação de despejo: procure a Defensoria Pública.',ptpt:'Fale logo com o senhorio e proponha um acordo por escrito. Nunca ignore uma ação de despejo.',en:'Talk to the landlord early and put any agreement in writing. Never ignore eviction papers: look for free legal aid.',es:'Habla pronto con el dueño y pon cualquier acuerdo por escrito. Nunca ignores un aviso de desalojo.'},
-  br:[['alugar','#/guia/alugar'],['banco','#/banco']], area:'casa'},
+  br:[['alugar','#/guia/alugar']], area:'casa'},
  {k:'dinheiro',ic:'💰',re:/(divid|devendo|nome sujo|serasa|emprestim|cartao de credito|contas atrasad|sem dinheiro|nao consigo pagar|debt|bills|loan|credit card|no money|can.?t pay|deuda|debo |prestamo|tarjeta|sin dinero|no puedo pagar)/,
   n:{pt:'Dinheiro e dívidas',ptpt:'Dinheiro e dívidas',en:'Money and debt',es:'Dinero y deudas'},
   d:{pt:'Primeiro o essencial (comida, luz, água, moradia). Depois liste as dívidas e negocie só o que cabe no orçamento.',ptpt:'Primeiro o essencial (comida, luz, água, casa). Depois liste as dívidas e negocie só o que cabe no orçamento.',en:'Essentials first (food, utilities, housing). Then list your debts and only agree to payments you can keep.',es:'Primero lo esencial (comida, luz, agua, vivienda). Luego haz la lista de deudas y negocia solo lo que puedas pagar.'},
@@ -1979,7 +1980,7 @@ function botoesInicio(){ const u = C_UI[cLang()], lg = cLang(); const d = docume
   d.innerHTML = `<a class="btn pri" href="#/comecar" style="font-size:16px;padding:12px 18px">${u.bt}</a><button class="btn" type="button" style="font-size:16px;padding:12px 18px;background:#dc2626;color:#fff;border-color:#dc2626">${URG_UI[lg].b}</button>`;
   d.querySelector('button').onclick = () => abrirUrgencia(false); return d; }
 const _telaInicio0 = telaInicio; telaInicio = function(){ _telaInicio0(); const h = document.querySelector('#app .hero'); if (h) h.after(botoesInicio()); };
-const _telaPais0 = telaPais; telaPais = function(){ if (/^#\/?comecar/.test(location.hash)) { telaComecar(); return; } _telaPais0(); if (!/^#\/?g\//.test(location.hash)) { const h = document.querySelector('#app .hero'); if (h) { const im = h.querySelector('img'); if (im) im.remove(); h.after(botoesInicio()); } } };
+const _telaPais0 = telaPais; telaPais = function(){ if (/^#\/?comecar/.test(location.hash)) { telaComecar(); return; } _telaPais0(); if (!/^#\/?g\//.test(location.hash)) { const h = document.querySelector('#app .hero'); if (h) { const im = h.querySelector('img'); if (im) { im.src = LOGOS.en.hero; im.alt = 'UN10CKALL'; im.className = 'home-logo'; } h.after(botoesInicio()); } } };
 const _rota1 = rota; rota = function(){ if (/^#\/?comecar/.test(location.hash)) { telaComecar(); return; } _rota1(); };
 window.addEventListener('hashchange', ()=>{ if (/^#\/?comecar/.test(location.hash)) setTimeout(telaComecar,0); });
 const _ajustaTopo0 = ajustaTopo; ajustaTopo = function(){ _ajustaTopo0(); marcaPais(); };
