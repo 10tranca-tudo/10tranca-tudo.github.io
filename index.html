@@ -2075,7 +2075,7 @@ function chatPais(){ const lg = cLang(), u = CH_UI[lg] || CH_UI.en; const w = do
    © 2026 JOÃO S. DE MOURA JÚNIOR - 10TRANCA
    ========================================================= */
 const SITE = 'https://10tranca-tudo.github.io/';
-const linkPais = k => { k = k || PAIS; return k==='br' ? SITE + '?pais=br' : SITE + 'un10ckall/?pais=' + k; };
+const linkPais = k => { k = k || PAIS; return k==='br' ? SITE : SITE + 'un10ckall/?pais=' + k; };
 const marca = () => PAIS==='br' ? '10TRANCA' : 'UN10CKALL';
 const DV = {
  pt:{bt:'📲 Instalar e compartilhar',t:'Instale e compartilhe o 10TRANCA',o:'O 10TRANCA é um app gratuito que ajuda você a destrancar problemas do dia a dia: cobrança indevida, demissão, aluguel, documentos, visto americano e muito mais. Você conta o que está acontecendo e recebe o passo a passo, os sites oficiais e o documento pronto.',
@@ -2162,7 +2162,7 @@ function metaPais(){ const u = dv();
 /* botão no topo, dica embaixo dos botões, rota */
 function botaoTopo(){ const hw = document.querySelector('header .hwrap'); if (!hw) return; let b = document.getElementById('btnDv'); if (!b) { b = document.createElement('a'); b.id = 'btnDv'; b.className = 'btn sm'; b.href = '#/app'; hw.appendChild(b); } b.textContent = dv().bt; }
 (function(){
-  const _at = ajustaTopo; ajustaTopo = function(){ _at(); botaoTopo(); metaPais(); try { const q = new URLSearchParams(location.search); if (q.get('pais')!==PAIS) { q.set('pais',PAIS); q.delete('lang'); history.replaceState(null,'',location.pathname+'?'+q.toString()+location.hash); } } catch(e) {} };
+  const _at = ajustaTopo; ajustaTopo = function(){ _at(); botaoTopo(); metaPais(); try { const q = new URLSearchParams(location.search); if (q.has('pais') || q.has('lang')) { q.delete('pais'); q.delete('lang'); const r = q.toString(); history.replaceState(null,'',location.pathname+(r?'?'+r:'')+location.hash); } } catch(e) {} };
   const _bi = botoesInicio; botoesInicio = function(){ const d = _bi(); d.style.flexWrap = 'wrap'; const p = document.createElement('p'); p.className = 'muted'; p.style.cssText = 'flex-basis:100%;text-align:center;margin:2px 0 0;font-size:13px'; p.textContent = dv().dica; d.appendChild(p); return d; };
   const _r = rota; rota = function(){ if (/^#\/?app\b/.test(location.hash)) { telaDivulga(); return; } _r(); };
   const _tp = telaPais; telaPais = function(){ if (/^#\/?app\b/.test(location.hash)) { telaDivulga(); return; } _tp(); };
