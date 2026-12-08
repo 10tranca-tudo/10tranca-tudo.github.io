@@ -27,6 +27,31 @@
 <meta name="author" content="JOÃO SILVÉRIO DE MOURA JÚNIOR">
 <meta name="copyright" content="© 2026 JOÃO SILVÉRIO DE MOURA JÚNIOR - 10TRANCA. Todos os direitos reservados.">
 <title>10TRANCA — App de Destrave</title>
+<meta name="description" content="10TRANCA (Brasil) e UN10CKALL: app gratuito com passo a passo para destrancar problemas do dia a dia. Free step-by-step help app. App gratis con el paso a paso.">
+<link rel="canonical" href="https://10tranca-tudo.github.io/">
+<link rel="alternate" hreflang="pt-BR" href="https://10tranca-tudo.github.io/?pais=br">
+<link rel="alternate" hreflang="pt-PT" href="https://10tranca-tudo.github.io/?pais=pt">
+<link rel="alternate" hreflang="en-US" href="https://10tranca-tudo.github.io/?pais=us">
+<link rel="alternate" hreflang="en-CA" href="https://10tranca-tudo.github.io/?pais=ca">
+<link rel="alternate" hreflang="es-MX" href="https://10tranca-tudo.github.io/?pais=mx">
+<link rel="alternate" hreflang="es-AR" href="https://10tranca-tudo.github.io/?pais=ar">
+<link rel="alternate" hreflang="es-CL" href="https://10tranca-tudo.github.io/?pais=cl">
+<link rel="alternate" hreflang="es-CO" href="https://10tranca-tudo.github.io/?pais=co">
+<link rel="alternate" hreflang="es-PE" href="https://10tranca-tudo.github.io/?pais=pe">
+<link rel="alternate" hreflang="es-EC" href="https://10tranca-tudo.github.io/?pais=ec">
+<link rel="alternate" hreflang="es-BO" href="https://10tranca-tudo.github.io/?pais=bo">
+<link rel="alternate" hreflang="es-PY" href="https://10tranca-tudo.github.io/?pais=py">
+<link rel="alternate" hreflang="x-default" href="https://10tranca-tudo.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="10TRANCA · UN10CKALL">
+<meta property="og:url" content="https://10tranca-tudo.github.io/">
+<meta property="og:title" content="10TRANCA · UN10CKALL — destranque seu problema / unlock your problem / destraba tu problema">
+<meta property="og:description" content="App gratuito com o passo a passo e os sites oficiais. Free step-by-step app with official websites. App gratis con el paso a paso y los sitios oficiales.">
+<meta property="og:image" content="https://10tranca-tudo.github.io/icon-512.png">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="pt_PT"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="en_CA"><meta property="og:locale:alternate" content="es_MX"><meta property="og:locale:alternate" content="es_AR">
+<meta name="twitter:card" content="summary">
+
 <style>
 :root{
   --bg:#0d1020;--bg2:#13172b;--card:#1a1f38;--card2:#222846;--line:#2e355a;
@@ -1655,7 +1680,10 @@ const PAISES = {
   bo:{f:'🇧🇴',n:'Bolivia',l:'es'}, ec:{f:'🇪🇨',n:'Ecuador',l:'es'}, co:{f:'🇨🇴',n:'Colombia',l:'es'}, pe:{f:'🇵🇪',n:'Perú',l:'es'}
 };
 let PAIS = (function(){ try { const q = new URLSearchParams(location.search); const p = q.get('pais'); if (p && PAISES[p]) { localStorage.setItem('10t_pais', p); return p; }
-  const s = localStorage.getItem('10t_pais'); if (s && PAISES[s]) return s; if (q.get('lang')==='en') return 'us'; if (q.get('lang')==='es') return 'mx'; } catch(e) {} return 'br'; })();
+  const s = localStorage.getItem('10t_pais'); if (s && PAISES[s]) return s; if (q.get('lang')==='en') return 'us'; if (q.get('lang')==='es') return 'mx';
+  const MAPA = {'pt-pt':'pt','pt':'br','en-ca':'ca','fr-ca':'ca','en':'us','es-mx':'mx','es-ar':'ar','es-cl':'cl','es-co':'co','es-pe':'pe','es-ec':'ec','es-bo':'bo','es-py':'py','es':'mx'};
+  for (const l of (navigator.languages || [navigator.language || ''])) { const x = String(l).toLowerCase(); if (MAPA[x]) return MAPA[x]; const b = x.split('-')[0]; if (MAPA[b]) return MAPA[b]; }
+  return 'us'; } catch(e) {} return 'br'; })();
 LANG = 'pt';
 const UI = {
   pt:{esc:'Escolha o seu país',areas:'Áreas',passos:'Passo a passo',onde:'Onde fazer (sites oficiais)',erros:'Erros comuns',pro:'Quando procurar um profissional',voltar:'Voltar',conf:'Conferido em',aviso:'Informação geral, não substitui advogado. Regras e valores mudam: confirme no site oficial.',ajuda:'Precisa de ajuda para fazer?',ajuda1:'Revisão Premium do seu caso',ajuda2:'Falar com advogado ou despachante parceiro',breve:'Em breve. Por enquanto, siga o passo a passo grátis; os parceiros verificados chegam nas próximas versões.',titulo:'O que você precisa <span>destrancar</span>?'},
@@ -2036,6 +2064,102 @@ function chatPais(){ const lg = cLang(), u = CH_UI[lg] || CH_UI.en; const w = do
   ta.addEventListener('keydown', e => { if (e.key==='Enter' && !e.shiftKey) { e.preventDefault(); f.requestSubmit(); } });
   return w; }
 (function(){ const _tp = telaPais; telaPais = function(){ _tp(); if (/^#\/?(g\/|comecar)/.test(location.hash)) return; const bt = document.querySelector('#app .hero + .row'); if (bt && !document.getElementById('chatP')) bt.after(chatPais()); }; })();
+
+/* =========================================================
+   12. DIVULGAÇÃO, INSTALAÇÃO E COMPARTILHAMENTO (4 idiomas)
+   © 2026 JOÃO S. DE MOURA JÚNIOR - 10TRANCA
+   ========================================================= */
+const SITE = 'https://10tranca-tudo.github.io/';
+const linkPais = k => SITE + '?pais=' + (k || PAIS);
+const marca = () => PAIS==='br' ? '10TRANCA' : 'UN10CKALL';
+const DV = {
+ pt:{bt:'📲 Instalar e compartilhar',t:'Instale e compartilhe o 10TRANCA',o:'O 10TRANCA é um app gratuito que ajuda você a destrancar problemas do dia a dia: cobrança indevida, demissão, aluguel, documentos, visto americano e muito mais. Você conta o que está acontecendo e recebe o passo a passo, os sites oficiais e o documento pronto.',
+  inst:'Instalar na tela inicial (grátis)',btn:'📲 Instalar agora',jaInst:'O app já está instalado neste aparelho.',
+  and:['Abra o link no Chrome do Android.','Toque no botão "Instalar agora" acima. Se ele não aparecer, toque nos três pontinhos ⋮ no canto de cima.','Toque em "Instalar app" ou "Adicionar à tela inicial".','Confirme. O ícone do 10TRANCA aparece junto dos seus apps.'],
+  ios:['Abra o link no Safari do iPhone (não funciona dentro do Instagram ou do WhatsApp: toque em "Abrir no Safari").','Toque no botão Compartilhar (o quadrado com a seta para cima) na barra de baixo.','Role e toque em "Adicionar à Tela de Início".','Toque em "Adicionar". O ícone do 10TRANCA aparece na tela inicial.'],
+  cp:'Compartilhar',zap:'WhatsApp',fb:'Facebook',lk:'Copiar link',copiado:'Copiado ✓',qr:'QR Code para imprimir ou mostrar no celular',
+  txt:'Textos prontos para divulgar',tz:'WhatsApp',tf:'Facebook',ti:'Instagram (legenda)',tt:'TikTok, Reels e Shorts (roteiro de 30 segundos)',tc:'Convite para um amigo',copiar:'Copiar texto',
+  zapT:l=>`🔓 Conhece o *10TRANCA*? É um app gratuito que explica seus direitos e mostra o passo a passo para resolver problemas: cobrança indevida, demissão, aluguel, documentos, visto americano… Funciona no celular e dá para instalar na tela inicial. 👉 ${l}`,
+  fbT:l=>`Sabe aquele problema que trava a sua vida e você não sabe por onde começar? 🔓\n\nO 10TRANCA é um app gratuito: você conta o que está acontecendo e ele mostra o caminho, com passo a passo, sites oficiais e documento pronto. Tem até um botão de urgência com os números de ajuda.\n\nAcesse e instale grátis: ${l}`,
+  igT:l=>`Travado num problema e sem saber por onde começar? 🔓\nO 10TRANCA mostra o passo a passo, de graça: cobrança indevida, demissão, aluguel, documentos, visto americano e mais.\n\n📲 Link na bio: ${l}\n\n#10TRANCA #DireitosDoConsumidor #Destrave #VistoAmericano #Dicas`,
+  ttT:l=>`[0–3s] Olhando para a câmera: "Você sabia que dá para resolver isso sem pagar ninguém?"\n[3–10s] Mostre a tela: "Eu escrevi o meu problema no 10TRANCA…"\n[10–20s] "…e ele me deu o passo a passo, os sites oficiais e até o documento pronto."\n[20–27s] "É grátis e instala na tela do celular."\n[27–30s] "Link na bio. Manda para quem precisa!" 🔓\nLegenda: Destranca a sua vida 🔓 ${l} #10TRANCA #Dicas #Direitos`,
+  convT:l=>`Oi! Lembrei de você 😊 Esse app gratuito me ajudou a entender por onde começar a resolver um problema. Dá uma olhada: ${l}`,
+  faqT:'Perguntas frequentes',faq:[['É grátis?','Sim. Os guias, a busca, o modo urgência e a organização dos seus problemas são gratuitos.'],['Preciso baixar na loja de apps?','Não. Você instala direto pelo navegador, na tela inicial, em poucos segundos.'],['Meus dados ficam salvos onde?','Só no seu aparelho. O app não envia o que você escreve para nenhum servidor.'],['O app substitui um advogado?','Não. Ele dá informação geral e organiza o caminho. Em casos complexos, procure a Defensoria Pública ou um advogado.'],['Funciona em outros países?','Sim. Toque na bandeira no topo: há conteúdo próprio para 12 países, com o nome UN10CKALL fora do Brasil.']],
+  dica:'Uma pergunta direta? Escreva na caixa abaixo. Vários problemas juntos? Use "Não sei por onde começar".'},
+ ptpt:{bt:'📲 Instalar e partilhar',t:'Instale e partilhe o UN10CKALL',o:'O UN10CKALL é uma aplicação gratuita que ajuda a desbloquear problemas do dia a dia em Portugal: reclamações, trabalho, arrendamento, documentos e viagens. Conta o que se passa e recebe o passo a passo e os sites oficiais.',
+  inst:'Instalar no ecrã principal (grátis)',btn:'📲 Instalar agora',jaInst:'A aplicação já está instalada neste aparelho.',
+  and:['Abra a ligação no Chrome do Android.','Toque em "Instalar agora" acima. Se não aparecer, toque nos três pontos ⋮ no canto superior.','Toque em "Instalar aplicação" ou "Adicionar ao ecrã principal".','Confirme. O ícone do UN10CKALL aparece junto das suas aplicações.'],
+  ios:['Abra a ligação no Safari do iPhone (não funciona dentro do Instagram ou do WhatsApp: toque em "Abrir no Safari").','Toque no botão Partilhar (o quadrado com a seta para cima).','Deslize e toque em "Adicionar ao ecrã principal".','Toque em "Adicionar".'],
+  cp:'Partilhar',zap:'WhatsApp',fb:'Facebook',lk:'Copiar ligação',copiado:'Copiado ✓',qr:'Código QR para imprimir ou mostrar no telemóvel',
+  txt:'Textos prontos para divulgar',tz:'WhatsApp',tf:'Facebook',ti:'Instagram (legenda)',tt:'TikTok, Reels e Shorts (guião de 30 segundos)',tc:'Convite para um amigo',copiar:'Copiar texto',
+  zapT:l=>`🔓 Já conhece o *UN10CKALL*? É uma aplicação gratuita que explica os seus direitos e mostra o passo a passo: reclamações, trabalho, arrendamento, documentos e viagens. Instala-se no ecrã do telemóvel. 👉 ${l}`,
+  fbT:l=>`Tem um problema que o está a travar e não sabe por onde começar? 🔓\n\nO UN10CKALL é gratuito: conta o que se passa e ele mostra o caminho, com passo a passo e sites oficiais. Tem ainda um botão de urgência com as linhas de apoio.\n\nAceda e instale: ${l}`,
+  igT:l=>`Travado num problema? 🔓\nO UN10CKALL mostra o passo a passo, de graça: Livro de Reclamações, trabalho, arrendamento, documentos e viagens.\n\n📲 Link na bio: ${l}\n\n#UN10CKALL #Portugal #DireitosDoConsumidor #Dicas`,
+  ttT:l=>`[0–3s] Para a câmara: "Sabia que pode resolver isto sem pagar a ninguém?"\n[3–10s] Mostre o ecrã: "Escrevi o meu problema no UN10CKALL…"\n[10–20s] "…e recebi o passo a passo e os sites oficiais."\n[20–27s] "É gratuito e fica no ecrã do telemóvel."\n[27–30s] "Link na bio. Partilhe com quem precisa!" 🔓\nLegenda: ${l} #UN10CKALL #Portugal`,
+  convT:l=>`Olá! Lembrei-me de si 😊 Esta aplicação gratuita ajudou-me a perceber por onde começar a resolver um problema: ${l}`,
+  faqT:'Perguntas frequentes',faq:[['É gratuito?','Sim. Os guias, a pesquisa, o modo urgência e a organização dos seus problemas são gratuitos.'],['Tenho de descarregar na loja?','Não. Instala diretamente pelo navegador, no ecrã principal.'],['Onde ficam os meus dados?','Só no seu aparelho. Nada do que escreve é enviado para um servidor.'],['Substitui um advogado?','Não. Dá informação geral e organiza o caminho; em casos complexos, procure um advogado.'],['Funciona noutros países?','Sim. Toque na bandeira no topo: há conteúdo próprio para 12 países.']],
+  dica:'Uma pergunta direta? Escreva na caixa abaixo. Vários problemas juntos? Use "Não sei por onde começar".'},
+ en:{bt:'📲 Install & share',t:'Install and share UN10CKALL',o:'UN10CKALL is a free app that helps you get unstuck from everyday problems: wrong charges, unpaid wages, landlord issues, documents and travel. Tell it what is going on and get the step-by-step path and the official websites.',
+  inst:'Add to your home screen (free)',btn:'📲 Install now',jaInst:'The app is already installed on this device.',
+  and:['Open the link in Chrome on Android.','Tap "Install now" above. If it does not show, tap the three dots ⋮ at the top.','Tap "Install app" or "Add to Home screen".','Confirm. The UN10CKALL icon appears with your apps.'],
+  ios:['Open the link in Safari on iPhone (it does not work inside Instagram or WhatsApp: tap "Open in Safari").','Tap the Share button (the square with an arrow pointing up).','Scroll and tap "Add to Home Screen".','Tap "Add".'],
+  cp:'Share',zap:'WhatsApp',fb:'Facebook',lk:'Copy link',copiado:'Copied ✓',qr:'QR code to print or show on your phone',
+  txt:'Ready-to-post texts',tz:'WhatsApp',tf:'Facebook',ti:'Instagram (caption)',tt:'TikTok, Reels & Shorts (30-second script)',tc:'Invite a friend',copiar:'Copy text',
+  zapT:l=>`🔓 Have you tried *UN10CKALL*? It's a free app that explains your rights and shows you step by step how to fix everyday problems — wrong charges, unpaid wages, landlord issues, documents, travel. You can add it to your home screen. 👉 ${l}`,
+  fbT:l=>`Stuck with a problem and no idea where to start? 🔓\n\nUN10CKALL is free: tell it what's going on and it shows you the path — step by step, with official websites. There's even an emergency button with local help lines.\n\nOpen it and add it to your phone: ${l}`,
+  igT:l=>`Stuck with a problem? 🔓\nUN10CKALL shows you the steps, for free — wrong charges, unpaid wages, landlords, documents, travel.\n\n📲 Link in bio: ${l}\n\n#UN10CKALL #KnowYourRights #LifeHacks #ConsumerRights`,
+  ttT:l=>`[0–3s] To camera: "Did you know you can sort this out without paying anyone?"\n[3–10s] Show the screen: "I typed my problem into UN10CKALL…"\n[10–20s] "…and it gave me the steps and the official websites."\n[20–27s] "It's free and lives on your home screen."\n[27–30s] "Link in bio. Send it to someone who needs it!" 🔓\nCaption: ${l} #UN10CKALL #KnowYourRights`,
+  convT:l=>`Hey! Thought of you 😊 This free app helped me figure out where to start with a problem. Check it out: ${l}`,
+  faqT:'Frequently asked questions',faq:[['Is it free?','Yes. Guides, search, emergency mode and organizing your problems are all free.'],['Do I need an app store?','No. You install it straight from the browser to your home screen.'],['Where is my data stored?','Only on your device. Nothing you type is sent to a server.'],['Does it replace a lawyer?','No. It gives general information and organizes the path; for complex cases, talk to a lawyer or legal aid.'],['Does it work in other countries?','Yes. Tap the flag at the top: there is local content for 12 countries.']],
+  dica:'One direct question? Type it in the box below. Several problems at once? Use "I don\'t know where to start".'},
+ es:{bt:'📲 Instalar y compartir',t:'Instala y comparte UN10CKALL',o:'UN10CKALL es una app gratuita que te ayuda a destrabar problemas del día a día: cobros indebidos, despidos, alquiler, documentos y viajes. Cuentas lo que pasa y recibes el paso a paso y los sitios oficiales de tu país.',
+  inst:'Agregar a la pantalla de inicio (gratis)',btn:'📲 Instalar ahora',jaInst:'La app ya está instalada en este celular.',
+  and:['Abre el enlace en Chrome de Android.','Toca "Instalar ahora" arriba. Si no aparece, toca los tres puntitos ⋮ en la esquina de arriba.','Toca "Instalar app" o "Agregar a la pantalla principal".','Confirma. El ícono de UN10CKALL aparece junto a tus apps.'],
+  ios:['Abre el enlace en Safari del iPhone (no funciona dentro de Instagram o WhatsApp: toca "Abrir en Safari").','Toca el botón Compartir (el cuadrado con la flecha hacia arriba).','Desliza y toca "Agregar a inicio".','Toca "Agregar".'],
+  cp:'Compartir',zap:'WhatsApp',fb:'Facebook',lk:'Copiar enlace',copiado:'Copiado ✓',qr:'Código QR para imprimir o mostrar en el celular',
+  txt:'Textos listos para difundir',tz:'WhatsApp',tf:'Facebook',ti:'Instagram (texto)',tt:'TikTok, Reels y Shorts (guion de 30 segundos)',tc:'Invitar a un amigo',copiar:'Copiar texto',
+  zapT:l=>`🔓 ¿Ya conoces *UN10CKALL*? Es una app gratis que te explica tus derechos y te muestra paso a paso cómo resolver problemas: cobros indebidos, despidos, alquiler, documentos, visas. Se instala en la pantalla del celular. 👉 ${l}`,
+  fbT:l=>`¿Tienes un problema que te frena y no sabes por dónde empezar? 🔓\n\nUN10CKALL es gratis: le cuentas qué pasa y te muestra el camino, paso a paso y con los sitios oficiales. Hasta tiene un botón de urgencia con las líneas de ayuda de tu país.\n\nEntra e instálala: ${l}`,
+  igT:l=>`¿Trabado con un problema? 🔓\nUN10CKALL te da el paso a paso, gratis: cobros indebidos, despidos, alquiler, documentos y visas.\n\n📲 Link en la bio: ${l}\n\n#UN10CKALL #TusDerechos #Consejos #Visa`,
+  ttT:l=>`[0–3s] A la cámara: "¿Sabías que puedes resolver esto sin pagarle a nadie?"\n[3–10s] Muestra la pantalla: "Escribí mi problema en UN10CKALL…"\n[10–20s] "…y me dio el paso a paso y los sitios oficiales."\n[20–27s] "Es gratis y queda en la pantalla del celular."\n[27–30s] "Link en la bio. ¡Pásaselo a quien lo necesite!" 🔓\nTexto: ${l} #UN10CKALL #TusDerechos`,
+  convT:l=>`¡Hola! Me acordé de ti 😊 Esta app gratis me ayudó a saber por dónde empezar con un problema. Mírala: ${l}`,
+  faqT:'Preguntas frecuentes',faq:[['¿Es gratis?','Sí. Las guías, la búsqueda, el modo urgencia y la organización de tus problemas son gratis.'],['¿Hay que bajarla de la tienda?','No. Se instala directo desde el navegador en la pantalla de inicio.'],['¿Dónde quedan mis datos?','Solo en tu celular. Nada de lo que escribes se envía a un servidor.'],['¿Reemplaza a un abogado?','No. Da información general y ordena el camino; en casos complejos busca a un abogado o a la defensoría pública.'],['¿Funciona en otros países?','Sí. Toca la bandera de arriba: hay contenido propio para 12 países.']],
+  dica:'¿Una pregunta directa? Escríbela abajo. ¿Varios problemas juntos? Usa "No sé por dónde empezar".'}
+};
+const dv = () => DV[PAISES[PAIS].l] || DV.en;
+let PEDIDO_INSTALAR = null;
+try { const st = document.createElement('style'); st.textContent = '[hidden]{display:none!important}'; document.head.appendChild(st); } catch(e) {}
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); PEDIDO_INSTALAR = e; const b = document.getElementById('dvInst'); if (b) b.hidden = false; });
+const instalado = () => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch(e) { return false; } };
+async function copiarTxt(t, btn){ try { await navigator.clipboard.writeText(t); } catch(e) { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch(_) {} a.remove(); } if (btn) { const o = btn.textContent; btn.textContent = dv().copiado; setTimeout(()=>btn.textContent = o, 1600); } }
+function telaDivulga(){ const u = dv(), l = linkPais(), A = document.getElementById('app'); const bloco = (tit, txt, id) => `<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${tit}</h3><button class="btn sm pri" data-cp="${id}">📋 ${u.copiar}</button></div><textarea class="modelo" id="${id}" rows="${Math.min(9, txt.split('\n').length+2)}" readonly style="min-height:0;margin-top:8px">${eh(txt)}</textarea></div>`;
+  A.innerHTML = `<h1>${u.t}</h1><p class="sub">${u.o}</p>
+  <div class="card"><h2 style="margin-top:0">${u.inst}</h2>${instalado()?`<p class="score">✓ ${u.jaInst}</p>`:''}<button class="btn pri" id="dvInst" ${PEDIDO_INSTALAR?'':'hidden'}>${u.btn}</button>
+   <div class="grid g2" style="margin-top:10px"><div><h3>🤖 Android</h3><ol class="passos">${u.and.map(x=>`<li>${eh(x)}</li>`).join('')}</ol></div><div><h3>🍎 iPhone</h3><ol class="passos">${u.ios.map(x=>`<li>${eh(x)}</li>`).join('')}</ol></div></div></div>
+  <div class="card"><div class="row"><button class="btn pri" id="dvShare">🔗 ${u.cp}</button><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(u.zapT(l))}">💬 ${u.zap}</a><a class="btn" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(l)}">📘 ${u.fb}</a><button class="btn" id="dvLink">📋 ${u.lk}</button></div>
+   <p class="muted" style="margin:10px 0 0">${eh(l)}</p></div>
+  <div class="card" style="text-align:center"><h3>${u.qr}</h3><img src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=10&data=${encodeURIComponent(l)}" width="240" height="240" alt="QR ${marca()}" style="background:#fff;border-radius:12px;max-width:100%"><p class="muted">${marca()} · ${eh(l)}</p></div>
+  <h2>${u.txt}</h2>${bloco('💬 '+u.tz, u.zapT(l), 'dvZ')}${bloco('📘 '+u.tf, u.fbT(l), 'dvF')}${bloco('📸 '+u.ti, u.igT(l), 'dvI')}${bloco('🎬 '+u.tt, u.ttT(l), 'dvT')}${bloco('🤝 '+u.tc, u.convT(l), 'dvC')}
+  <h2>${u.faqT}</h2><div class="card">${u.faq.map(([q,a])=>`<p style="margin:8px 0"><b>${eh(q)}</b><br><span class="muted">${eh(a)}</span></p>`).join('')}</div>`;
+  A.querySelectorAll('[data-cp]').forEach(b => b.onclick = () => copiarTxt(document.getElementById(b.dataset.cp).value, b));
+  document.getElementById('dvLink').onclick = e => copiarTxt(l, e.currentTarget);
+  document.getElementById('dvShare').onclick = async e => { if (navigator.share) { try { await navigator.share({title:marca(), text:u.convT(l).replace(l,'').trim(), url:l}); } catch(_) {} } else copiarTxt(u.zapT(l), e.currentTarget); };
+  const bi = document.getElementById('dvInst'); if (bi) bi.onclick = async () => { if (!PEDIDO_INSTALAR) return; PEDIDO_INSTALAR.prompt(); try { await PEDIDO_INSTALAR.userChoice; } catch(_) {} PEDIDO_INSTALAR = null; bi.hidden = true; };
+  window.scrollTo(0,0); }
+/* manifesto, título e meta por país (nome certo ao instalar) */
+function metaPais(){ const u = dv();
+  const at = document.querySelector('meta[name="apple-mobile-web-app-title"]'); if (at) at.content = marca();
+  let d = document.querySelector('meta[name="description"]'); if (d) d.content = u.o; }
+/* botão no topo, dica embaixo dos botões, rota */
+function botaoTopo(){ const hw = document.querySelector('header .hwrap'); if (!hw) return; let b = document.getElementById('btnDv'); if (!b) { b = document.createElement('a'); b.id = 'btnDv'; b.className = 'btn sm'; b.href = '#/app'; hw.appendChild(b); } b.textContent = dv().bt; }
+(function(){
+  const _at = ajustaTopo; ajustaTopo = function(){ _at(); botaoTopo(); metaPais(); try { const q = new URLSearchParams(location.search); if (q.get('pais')!==PAIS) { q.set('pais',PAIS); q.delete('lang'); history.replaceState(null,'',location.pathname+'?'+q.toString()+location.hash); } } catch(e) {} };
+  const _bi = botoesInicio; botoesInicio = function(){ const d = _bi(); d.style.flexWrap = 'wrap'; const p = document.createElement('p'); p.className = 'muted'; p.style.cssText = 'flex-basis:100%;text-align:center;margin:2px 0 0;font-size:13px'; p.textContent = dv().dica; d.appendChild(p); return d; };
+  const _r = rota; rota = function(){ if (/^#\/?app\b/.test(location.hash)) { telaDivulga(); return; } _r(); };
+  const _tp = telaPais; telaPais = function(){ if (/^#\/?app\b/.test(location.hash)) { telaDivulga(); return; } _tp(); };
+  window.addEventListener('hashchange', () => { if (/^#\/?app\b/.test(location.hash)) setTimeout(telaDivulga, 0); });
+})();
+
 
 aplicarIdioma();
 rota();
