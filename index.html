@@ -1898,7 +1898,7 @@ function abrirUrgencia(motivo){ const u = URG_UI[urgLang()] || URG_UI.pt, L = UR
    © 2026 JOÃO S. DE MOURA JÚNIOR - 10TRANCA
    ========================================================= */
 function marcaPais(){ const br = PAIS==='br', lg = PAISES[PAIS].l;
-  const lt = document.getElementById('logoTxt'); if (lt) lt.innerHTML = br ? '<span style="color:#fff">10TRANCA - TUDO</span>' : '<span style="color:var(--ouro)">UN</span>10<span style="color:var(--ouro)">CKALL</span>';
+  const lt = document.getElementById('logoTxt'); if (lt) lt.innerHTML = br ? '<span style="color:#fff">10</span><span style="color:var(--ouro)">TRANCA</span><span style="color:#fff"> - TUDO</span>' : '<span style="color:var(--ouro)">UN</span>10<span style="color:var(--ouro)">CKALL</span>';
   const li = document.getElementById('logoIco'); if (li) { li.style.display = ''; li.src = br ? LOGOS.pt.ico : LOGOS.en.ico; }
   const fm = document.getElementById('footMarca'); if (fm) fm.textContent = br ? '10TRANCA' : 'UN10CKALL';
   const fc = document.getElementById('footCopy'); if (fc) fc.lastChild.textContent = {pt:'. Todos os direitos reservados.',ptpt:'. Todos os direitos reservados.',en:'. All rights reserved.',es:'. Todos los derechos reservados.'}[lg];
