@@ -2018,6 +2018,25 @@ function ajudaBusca(q){ const lg = cLang(), u = AJ_UI[lg]; if (!q || !q.trim()) 
 document.addEventListener('submit', e => { const f = e.target; if (!f || f.id!=='chatF') return; const q = (f.querySelector('textarea')||{}).value || '';
   setTimeout(() => { const msgs = document.querySelectorAll('#chat .msg.bot'); const last = msgs[msgs.length-1]; if (!last) return; const d = document.createElement('div'); d.innerHTML = ajudaBusca(q); last.appendChild(d); }, 60); }, true);
 
+/* ---- Chat "Escreva aqui" também nos outros países ---- */
+const CH_UI = {
+ ptpt:{oi:'Olá! Conte-me o que está a acontecer, à sua maneira. Por exemplo: <i>"fiquei sem emprego"</i>, <i>"quero viajar para os EUA"</i> ou <i>"uma empresa cobrou-me mal"</i>.',ph:'Escreva aqui…',env:'Enviar',ok:'Percebi. O caminho é este:',abrir:'Abrir o passo a passo completo',nada:'Ainda não tenho um guia pronto exatamente para isto, mas pode encontrar a resposta já:'},
+ en:{oi:'Hi! Tell me what is going on, in your own words. For example: <i>"I lost my job"</i>, <i>"my landlord won\'t return my deposit"</i> or <i>"how do I travel to Brazil"</i>.',ph:'Type here…',env:'Send',ok:'Got it. This is the path:',abrir:'Open the full step-by-step',nada:'I don\'t have a ready guide for exactly this yet, but you can find the answer right now:'},
+ es:{oi:'¡Hola! Cuéntame qué está pasando, a tu manera. Por ejemplo: <i>"me despidieron"</i>, <i>"quiero sacar la visa"</i> o <i>"una empresa me cobró mal"</i>.',ph:'Escribe aquí…',env:'Enviar',ok:'Entendido. Este es el camino:',abrir:'Abrir el paso a paso completo',nada:'Todavía no tengo una guía lista para exactamente esto, pero puedes encontrar la respuesta ahora:'}
+};
+function chatPais(){ const lg = cLang(), u = CH_UI[lg] || CH_UI.en; const w = document.createElement('div');
+  w.innerHTML = `<div class="chat card" id="chatP"><div class="msg bot">${u.oi}</div></div><form class="chatbar" id="chatPF"><textarea id="dorP" rows="2" placeholder="${u.ph}"></textarea><button class="btn pri" type="submit">${u.env}</button></form>`;
+  const chat = w.querySelector('#chatP'), f = w.querySelector('#chatPF'), ta = w.querySelector('#dorP');
+  const add = (cls, html) => { const d = document.createElement('div'); d.className = 'msg '+cls; d.innerHTML = html; chat.appendChild(d); d.scrollIntoView({block:'nearest',behavior:'smooth'}); return d; };
+  f.onsubmit = e => { e.preventDefault(); const q = ta.value.trim(); if (!q) return; add('eu', eh(q)); ta.value = '';
+    const t = norm(q); if (RISCO.test(t)) abrirUrgencia(true);
+    const mg = cMelhorGuia(q);
+    const html = mg ? `${u.ok} <b>${eh(mg.t)}</b><p style="margin:6px 0">${eh(mg.r)}</p>${mg.passos&&mg.passos.length?`<ol class="passos">${mg.passos.slice(0,3).map(x=>`<li>${eh(x)}</li>`).join('')}</ol>`:''}<a class="btn sm pri" href="${mg.h}">${u.abrir} →</a>` : u.nada;
+    add('bot', html + ajudaBusca(q)); };
+  ta.addEventListener('keydown', e => { if (e.key==='Enter' && !e.shiftKey) { e.preventDefault(); f.requestSubmit(); } });
+  return w; }
+(function(){ const _tp = telaPais; telaPais = function(){ _tp(); if (/^#\/?(g\/|comecar)/.test(location.hash)) return; const bt = document.querySelector('#app .hero + .row'); if (bt && !document.getElementById('chatP')) bt.after(chatPais()); }; })();
+
 aplicarIdioma();
 rota();
 </script>
