@@ -1,5 +1,5 @@
 {
- "name": "10TRANCA",
+ "name": "10TRANCA · UN10CKALL",
  "short_name": "10TRANCA",
  "start_url": "./",
  "scope": "./",
@@ -24,5 +24,6 @@
    "type": "image/png",
    "purpose": "maskable"
   }
- ]
+ ],
+ "description": "Passo a passo para destrancar problemas · Step-by-step help · Paso a paso"
 }
