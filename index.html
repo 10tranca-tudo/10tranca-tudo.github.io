@@ -2075,7 +2075,7 @@ function chatPais(){ const lg = cLang(), u = CH_UI[lg] || CH_UI.en; const w = do
    © 2026 JOÃO S. DE MOURA JÚNIOR - 10TRANCA
    ========================================================= */
 const SITE = 'https://10tranca-tudo.github.io/';
-const linkPais = k => SITE + '?pais=' + (k || PAIS);
+const linkPais = k => { k = k || PAIS; return k==='br' ? SITE + '?pais=br' : SITE + 'un10ckall/?pais=' + k; };
 const marca = () => PAIS==='br' ? '10TRANCA' : 'UN10CKALL';
 const DV = {
  pt:{bt:'📲 Instalar e compartilhar',t:'Instale e compartilhe o 10TRANCA',o:'O 10TRANCA é um app gratuito que ajuda você a destrancar problemas do dia a dia: cobrança indevida, demissão, aluguel, documentos, visto americano e muito mais. Você conta o que está acontecendo e recebe o passo a passo, os sites oficiais e o documento pronto.',
