@@ -82,7 +82,8 @@ nav a{color:var(--tx2);text-decoration:none;padding:7px 11px;border-radius:9px;f
 nav a:hover{background:var(--card)}
 nav a.on{background:var(--card2);color:var(--ouro2)}
 main{max-width:1100px;margin:0 auto;padding:22px 16px 30px}
-footer{border-top:1px solid var(--line);background:var(--bg2);color:var(--tx3);font-size:12px;text-align:center;padding:16px}
+footer{border-top:1px solid var(--line);background:var(--bg2);color:var(--tx3);font-size:10px;line-height:1.6;text-align:center;padding:8px 10px 72px;opacity:.85}
+footer a{color:var(--tx3);text-decoration:underline}
 footer .lic{display:block;margin-top:4px;color:var(--tx3)}
 h1{font-size:30px;line-height:1.15;margin:0 0 6px}
 h2{font-size:21px;margin:26px 0 10px}
@@ -222,8 +223,7 @@ blockquote{margin:8px 0 0;padding:8px 12px;border-left:3px solid var(--line);col
 <main id="app"></main>
 
 <footer>
-  <span id="footCopy" style="display:block;font-size:10px;opacity:.75">© 2026 JOÃO S. DE MOURA JÚNIOR - <span id="footMarca">10TRANCA</span>. Todos os direitos reservados.</span>
-  <span class="lic" id="footLic"></span>
+  <span id="footCopy">© 2026 10TRANCA · João S. de Moura Júnior · Todos os direitos reservados · <a href="#/licenca">Licença</a></span>
 </footer>
 
 <div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
@@ -909,8 +909,7 @@ function aplicarIdioma(){
   const nav = {'':T('Início','Home'), conselheiro:T('Conselheiro','Advisor'), ferramentas:T('Ferramentas','Tools'), trancas:T('Meus Casos','My Cases')};
   document.querySelectorAll('#nav a').forEach(a => a.textContent = nav[a.dataset.r]);
   $('#lng').textContent = T('🇺🇸 English','🇧🇷 Português');
-  $('#footLic').innerHTML = '<span class="flinks"><a href="#/banco">'+T('Banco de Trancas','Lock Bank')+'</a> · <a href="#/criador">'+T('Painel do Criador','Creator Panel')+'</a> · <a href="#/licenca">'+T('Licença','License')+'</a></span>' + T('Sujeito à <a href="#/licenca">Licença Provisória 10TRANCA</a>. O 10TRANCA oferece informação geral, não é promessa de resultado e não substitui advogado.',
-    'English: © 2026 JOÃO SILVÉRIO DE MOURA JÚNIOR - 10TRANCA / Un10ckAll. All rights reserved. Original work protected by copyright. Reproduction prohibited without authorization. Subject to the <a href="#/licenca">10TRANCA Provisional License</a>. General information only — not a promise of results and not a substitute for a lawyer.');
+  rodape();
 }
 $('#lng').onclick = () => { LANG = LANG==='pt' ? 'en' : 'pt'; try { localStorage.setItem('10t_lang', LANG); } catch(e) {} aplicarIdioma(); rota(); };
 
@@ -1937,10 +1936,19 @@ function abrirUrgencia(motivo){ const u = URG_UI[urgLang()] || URG_UI.pt, L = UR
 function marcaPais(){ const br = PAIS==='br', lg = PAISES[PAIS].l;
   const lt = document.getElementById('logoTxt'); if (lt) lt.innerHTML = br ? '<span style="color:#fff">10</span><span style="color:var(--ouro)">TRANCA</span><span style="color:#fff"> - TUDO</span>' : '<span style="color:var(--ouro)">UN</span>10<span style="color:var(--ouro)">CKALL</span>';
   const li = document.getElementById('logoIco'); if (li) { li.style.display = ''; li.src = br ? LOGOS.pt.ico : LOGOS.en.ico; }
-  const fm = document.getElementById('footMarca'); if (fm) fm.textContent = br ? '10TRANCA' : 'UN10CKALL';
-  const fc = document.getElementById('footCopy'); if (fc) fc.lastChild.textContent = {pt:'. Todos os direitos reservados.',ptpt:'. Todos os direitos reservados.',en:'. All rights reserved.',es:'. Todos los derechos reservados.'}[lg];
-  if (!br) { const fl = document.getElementById('footLic'); if (fl) fl.innerHTML = {ptpt:'O UN10CKALL dá informação geral e não substitui advogado.',en:'UN10CKALL gives general information and does not replace a lawyer.',es:'UN10CKALL da información general y no sustituye a un abogado.'}[lg]; }
+  rodape();
   document.title = br ? '10TRANCA — App de Destrave' : 'UN10CKALL'; }
+function rodape(){ const fc = document.getElementById('footCopy'); if (!fc) return;
+  const br = (typeof PAIS==='undefined' || !PAISES[PAIS]) ? true : PAIS==='br';
+  const lg = br ? (LANG==='en'?'en':'pt') : PAISES[PAIS].l;
+  const t = {pt:['Todos os direitos reservados','Banco de Trancas','Painel do Criador','Licença','Informação geral, não substitui advogado','Seus dados ficam só neste aparelho.','Versão'],
+    ptpt:['Todos os direitos reservados','Banco de Trancas','Painel do Criador','Licença','Informação geral, não substitui advogado','Os seus dados ficam só neste aparelho.','Versão'],
+    en:['All rights reserved','Lock Bank','Creator Panel','License','General information, not a lawyer','Your data stays on this device only.','Version'],
+    es:['Todos los derechos reservados','Banco de Trancas','Panel del Creador','Licencia','Información general, no sustituye a un abogado','Tus datos quedan solo en este dispositivo.','Versión']}[lg] || null;
+  const x = t || ['Todos os direitos reservados','Banco de Trancas','Painel do Criador','Licença','Informação geral, não substitui advogado','Seus dados ficam só neste aparelho.','Versão'];
+  const marca = br ? '10TRANCA' : 'UN10CKALL';
+  const links = br ? '<a href="#/banco">'+x[1]+'</a> · <a href="#/criador">'+x[2]+'</a> · ' : '';
+  fc.innerHTML = '© 2026 '+marca+' · João S. de Moura Júnior · '+x[0]+' · '+links+'<a href="#/licenca">'+x[3]+'</a> · '+x[4]+' · '+x[5]+' · '+x[6]+' 2026.12.14'; }
 document.addEventListener('keydown', e => { if (e.key==='Escape') { try { fecharModal(); } catch(_) {} } });
 
 const C_UI = {
